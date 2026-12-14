@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting — Project Chameleon</title>
+    <script>
+      (function () {
+        var base = {{BASE_JSON}};
+        var known = ["sveltekit", "nextjs", "react", "vue", "astro", "solid", "angular", "lit"];
+        var path = window.location.pathname;
+        for (var i = 0; i < known.length; i++) {
+          var seg = base + known[i];
+          if (path.indexOf(seg) === 0) {
+            window.location.replace(seg + "/");
+            return;
+          }
+        }
+        window.location.replace(base);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

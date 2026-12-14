@@ -1,0 +1,21 @@
+{
+  "name": "@chameleon/switcher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/switcher.js",
+  "exports": {
+    ".": "./dist/switcher.js",
+    "./head-guard": "./dist-node/head-guard.js"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.node.json"
+  },
+  "dependencies": {
+    "@chameleon/content": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vite": "^6.3.5"
+  }
+}

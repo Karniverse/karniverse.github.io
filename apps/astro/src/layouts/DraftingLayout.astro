@@ -1,0 +1,510 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Karmukil // Drafting Table — Architectural Blueprint",
+  description = "Mechanical Engineer & Creative Technologist portfolio rendered as an interactive architectural drafting blueprint."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-layer="blueprint">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem("chameleon:astro:layer");
+          if (saved === "blueprint" || saved === "vellum" || saved === "night") {
+            document.documentElement.setAttribute("data-layer", saved);
+          }
+        } catch (_e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to drafting sheet</a>
+
+    <!-- Full-bleed Coordinate Grid & Crosshair Overlay -->
+    <div class="drafting-grid-bg" aria-hidden="true"></div>
+    <div class="crosshair-layer" aria-hidden="true">
+      <div id="crosshair-x" class="crosshair-line crosshair-line--x"></div>
+      <div id="crosshair-y" class="crosshair-line crosshair-line--y"></div>
+      <div id="crosshair-origin" class="crosshair-reticle"></div>
+    </div>
+
+    <div class="sheet-frame">
+      <slot />
+    </div>
+
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+        // 1. Runtime shared asset base safeguard (if mounted under a different subpath)
+        const runtimeBase = (window as unknown as { __CHAMELEON__?: { base?: string } }).__CHAMELEON__?.base;
+        if (runtimeBase) {
+          const norm = runtimeBase === "/" ? "/" : "/" + runtimeBase.replace(/^\/+|\/+$/g, "") + "/";
+          document.querySelectorAll<HTMLImageElement>("img[data-shared-asset]").forEach((img) => {
+            const filename = img.getAttribute("data-shared-asset");
+            if (filename) {
+              const target = `${norm}shared/assets/${filename.replace(/^\/+/, "")}`;
+              if (img.getAttribute("src") !== target) {
+                img.setAttribute("src", target);
+              }
+            }
+          });
+        }
+
+        // 2. Drafting Layer Switcher
+        const layerButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-layer-btn]"));
+        const layerStatus = document.getElementById("layer-status-readout");
+        const layerLabels: Record<string, string> = {
+          blueprint: "PRUSSIAN BLUEPRINT // 081E3E",
+          vellum: "TRACING VELLUM // F4EFE2",
+          night: "NIGHT CALIBRATION // 050C18"
+        };
+
+        const applyLayer = (layer: string, persist = true) => {
+          if (!layerLabels[layer]) return;
+          root.setAttribute("data-layer", layer);
+          layerButtons.forEach((btn) => {
+            const active = btn.dataset.layerBtn === layer;
+            btn.setAttribute("aria-pressed", active ? "true" : "false");
+            btn.classList.toggle("is-active", active);
+          });
+          if (layerStatus) {
+            layerStatus.textContent = layerLabels[layer];
+          }
+          if (persist) {
+            try {
+              localStorage.setItem("chameleon:astro:layer", layer);
+            } catch (_e) {}
+          }
+        };
+
+        const initialLayer = root.getAttribute("data-layer") || "blueprint";
+        applyLayer(initialLayer, false);
+
+        layerButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const next = btn.dataset.layerBtn;
+            if (next) applyLayer(next, true);
+          });
+        });
+
+        // 3. Crosshair Coordinate HUD
+        const hudX = document.getElementById("hud-coord-x");
+        const hudY = document.getElementById("hud-coord-y");
+        const lineX = document.getElementById("crosshair-x");
+        const lineY = document.getElementById("crosshair-y");
+        const reticle = document.getElementById("crosshair-origin");
+
+        const pad4 = (n: number) => String(Math.max(0, Math.min(9999, Math.round(n)))).padStart(4, "0");
+
+        let pendingX = 0;
+        let pendingY = 0;
+        let rafId = 0;
+
+        const commitCrosshair = () => {
+          rafId = 0;
+          const docX = pendingX + window.scrollX;
+          const docY = pendingY + window.scrollY;
+          if (hudX) hudX.textContent = pad4(docX);
+          if (hudY) hudY.textContent = pad4(docY);
+
+          if (!reducedMotion && finePointer && lineX && lineY && reticle) {
+            lineX.style.transform = `translate3d(0, ${pendingY}px, 0)`;
+            lineY.style.transform = `translate3d(${pendingX}px, 0, 0)`;
+            reticle.style.transform = `translate3d(${pendingX}px, ${pendingY}px, 0)`;
+            lineX.style.opacity = "1";
+            lineY.style.opacity = "1";
+            reticle.style.opacity = "1";
+          }
+        };
+
+        if (finePointer) {
+          window.addEventListener(
+            "pointermove",
+            (e) => {
+              pendingX = e.clientX;
+              pendingY = e.clientY;
+              if (!rafId) {
+                rafId = window.requestAnimationFrame(commitCrosshair);
+              }
+            },
+            { passive: true }
+          );
+
+          document.addEventListener("mouseleave", () => {
+            if (lineX) lineX.style.opacity = "0";
+            if (lineY) lineY.style.opacity = "0";
+            if (reticle) reticle.style.opacity = "0";
+          });
+        }
+
+        // 4. Vernier Caliper Interactive Inspector
+        const caliperRows = Array.from(document.querySelectorAll<HTMLElement>("[data-caliper-row]"));
+        const inspectorStack = document.getElementById("caliper-inspect-stack");
+        const inspectorVal = document.getElementById("caliper-inspect-val");
+
+        const selectCaliper = (row: HTMLElement) => {
+          caliperRows.forEach((r) => r.classList.remove("is-inspected"));
+          row.classList.add("is-inspected");
+          if (inspectorStack) inspectorStack.textContent = row.dataset.stack || "";
+          if (inspectorVal) inspectorVal.textContent = `${row.dataset.val || "0"}% (±0.5%)`;
+        };
+
+        caliperRows.forEach((row) => {
+          row.addEventListener("mouseenter", () => selectCaliper(row));
+          row.addEventListener("focus", () => selectCaliper(row));
+          row.addEventListener("click", () => selectCaliper(row));
+        });
+
+        // 5. Dispatch Copy Email Button
+        const copyBtn = document.getElementById("copy-email-btn");
+        const copyFeedback = document.getElementById("copy-email-feedback");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", async () => {
+            const email = copyBtn.getAttribute("data-email") || "";
+            if (!email) return;
+            try {
+              await navigator.clipboard.writeText(email);
+              if (copyFeedback) copyFeedback.textContent = "DISPATCH ADDRESS COPIED ✓";
+              copyBtn.classList.add("is-copied");
+              window.setTimeout(() => {
+                if (copyFeedback) copyFeedback.textContent = "";
+                copyBtn.classList.remove("is-copied");
+              }, 2200);
+            } catch (_e) {
+              if (copyFeedback) copyFeedback.textContent = email;
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --font-display: "Chakra Petch", "Segoe UI", sans-serif;
+    --font-mono: "Courier Prime", "Courier New", monospace;
+
+    /* Layer 1: BLUEPRINT (Default) */
+    --bg-table: #081e3e;
+    --bg-table-deep: #05142b;
+    --grid-minor: rgba(103, 183, 255, 0.11);
+    --grid-major: rgba(103, 183, 255, 0.25);
+    --cyan-line: #67b7ff;
+    --cyan-bright: #9ad1ff;
+    --vellum-bg: #f7f3e8;
+    --vellum-alt: #efe8d5;
+    --ink-on-vellum: #0e1c2f;
+    --ink-muted-vellum: #334760;
+    --ink-on-table: #eaf4ff;
+    --ink-muted-table: #b8d8f8;
+    --brass: #d4a843;
+    --brass-dark: #8e6916;
+    --brass-ink: #1b1404;
+    --plate-bg: #0c274e;
+    --plate-border: #67b7ff;
+    --plate-ink: #f2f7ff;
+    --plate-muted: #bdd8f4;
+    --stamp-red: #b52b27;
+    --accent-focus: #ffd166;
+    --toolbar-bg: rgba(5, 20, 43, 0.94);
+    --shadow-card: 0 12px 28px rgba(2, 10, 24, 0.42);
+    --crosshair-color: rgba(103, 183, 255, 0.48);
+  }
+
+  html[data-layer="vellum"] {
+    --bg-table: #f4efe2;
+    --bg-table-deep: #e8e0cd;
+    --grid-minor: rgba(11, 37, 69, 0.08);
+    --grid-major: rgba(11, 37, 69, 0.19);
+    --cyan-line: #124076;
+    --cyan-bright: #08274d;
+    --vellum-bg: #fffdf7;
+    --vellum-alt: #f0e8d4;
+    --ink-on-vellum: #0b1b32;
+    --ink-muted-vellum: #334966;
+    --ink-on-table: #0b1b32;
+    --ink-muted-table: #2d4463;
+    --brass: #b8860b;
+    --brass-dark: #7a5505;
+    --brass-ink: #ffffff;
+    --plate-bg: #0b2545;
+    --plate-border: #b8860b;
+    --plate-ink: #f7f3e8;
+    --plate-muted: #c9d8eb;
+    --stamp-red: #a3201c;
+    --accent-focus: #0b2545;
+    --toolbar-bg: rgba(244, 239, 226, 0.95);
+    --shadow-card: 0 10px 24px rgba(11, 37, 69, 0.14);
+    --crosshair-color: rgba(18, 64, 118, 0.35);
+  }
+
+  html[data-layer="night"] {
+    --bg-table: #050c18;
+    --bg-table-deep: #030710;
+    --grid-minor: rgba(88, 180, 255, 0.09);
+    --grid-major: rgba(229, 184, 92, 0.2);
+    --cyan-line: #58b4ff;
+    --cyan-bright: #95d2ff;
+    --vellum-bg: #0d1d36;
+    --vellum-alt: #122747;
+    --ink-on-vellum: #edf4ff;
+    --ink-muted-vellum: #b9cee8;
+    --ink-on-table: #edf4ff;
+    --ink-muted-table: #b2cae6;
+    --brass: #e5b85c;
+    --brass-dark: #9c7420;
+    --brass-ink: #0c0902;
+    --plate-bg: #091529;
+    --plate-border: #e5b85c;
+    --plate-ink: #edf4ff;
+    --plate-muted: #b8cde8;
+    --stamp-red: #ff6b63;
+    --accent-focus: #e5b85c;
+    --toolbar-bg: rgba(3, 7, 16, 0.95);
+    --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.6);
+    --crosshair-color: rgba(229, 184, 92, 0.45);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-table);
+    color: var(--ink-on-table);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-table);
+    color: var(--ink-on-table);
+    overflow-x: clip;
+    position: relative;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 9999;
+    background: var(--brass);
+    color: var(--brass-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    padding: 10px 16px;
+    border: 2px solid var(--ink-on-vellum);
+    text-decoration: none;
+  }
+  .skip-link:focus {
+    left: 12px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-focus);
+    outline-offset: 3px;
+  }
+
+  /* Multi-scale architectural grid */
+  .drafting-grid-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+
+  /* Crosshair HUD overlay */
+  .crosshair-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    overflow: hidden;
+  }
+
+  .crosshair-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 0.15s ease;
+  }
+
+  .crosshair-line--x {
+    width: 100vw;
+    height: 1px;
+    border-top: 1px dashed var(--crosshair-color);
+  }
+
+  .crosshair-line--y {
+    width: 1px;
+    height: 100vh;
+    border-left: 1px dashed var(--crosshair-color);
+  }
+
+  .crosshair-reticle {
+    position: absolute;
+    top: -11px;
+    left: -11px;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--brass);
+    border-radius: 50%;
+    opacity: 0;
+    will-change: transform;
+    box-shadow: 0 0 0 1px var(--crosshair-color);
+  }
+
+  .sheet-frame {
+    position: relative;
+    z-index: 1;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 18px 88px;
+  }
+
+  /* Shared blueprint primitives */
+  .section-shell {
+    margin-top: 40px;
+    position: relative;
+  }
+
+  .section-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 18px;
+    padding: 10px 14px;
+    border: 1px solid var(--cyan-line);
+    border-bottom: 2px solid var(--brass);
+    background: var(--bg-table-deep);
+    color: var(--ink-on-table);
+    margin-bottom: 18px;
+  }
+
+  html[data-layer="vellum"] .section-header-bar {
+    background: #0b2545;
+    color: #f7f3e8;
+    border-color: #0b2545;
+  }
+
+  .section-code {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  html[data-layer="vellum"] .section-header-bar .section-code {
+    color: #f5c969;
+  }
+
+  .section-heading {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: inherit;
+  }
+
+  .section-spec-note {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cyan-bright);
+  }
+
+  html[data-layer="vellum"] .section-header-bar .section-spec-note {
+    color: #b8d8f8;
+  }
+
+  /* Corner registration crop marks */
+  .crop-box {
+    position: relative;
+  }
+  .crop-box::before,
+  .crop-box::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+  }
+  .crop-box::before {
+    top: -4px;
+    left: -4px;
+    border-top: 2px solid var(--brass);
+    border-left: 2px solid var(--brass);
+  }
+  .crop-box::after {
+    bottom: -4px;
+    right: -4px;
+    border-bottom: 2px solid var(--brass);
+    border-right: 2px solid var(--brass);
+  }
+
+  @media (max-width: 640px) {
+    .sheet-frame {
+      padding: 0 12px 92px;
+    }
+    .section-shell {
+      margin-top: 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .crosshair-layer {
+      display: none;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>

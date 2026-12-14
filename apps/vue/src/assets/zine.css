@@ -1,0 +1,317 @@
+:root {
+  --bg-cream: #fffdf5;
+  --surface-white: #ffffff;
+  --ink-black: #000000;
+  --electric-yellow: #ffe600;
+  --hot-magenta: #ff2a85;
+  --cobalt-blue: #2e5bff;
+  --mint-flash: #8eff9a;
+
+  --border-w: 3.5px;
+  --border-solid: var(--border-w) solid var(--ink-black);
+  --shadow-hard: 6px 6px 0px var(--ink-black);
+  --shadow-hard-lg: 10px 10px 0px var(--ink-black);
+  --shadow-hard-sm: 4px 4px 0px var(--ink-black);
+
+  --font-display: "Syne", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sharp: 2px;
+  --container-max: 1160px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+  color: var(--ink-black);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+a {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 4px solid var(--cobalt-blue);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--electric-yellow);
+  color: var(--ink-black);
+  border: var(--border-solid);
+  box-shadow: var(--shadow-hard-sm);
+  padding: 10px 16px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Page wrapper with bottom clearance for floating Chameleon Switcher pill */
+.zine-shell {
+  min-height: 100vh;
+  overflow-x: clip;
+  padding-bottom: 88px;
+}
+
+.zine-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Top Masthead */
+.zine-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-cream);
+  border-bottom: var(--border-solid);
+}
+
+.zine-masthead__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.zine-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+.zine-brand__badge {
+  display: inline-block;
+  background: var(--electric-yellow);
+  border: var(--border-solid);
+  box-shadow: 3px 3px 0 var(--ink-black);
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.zine-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zine-nav__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  background: var(--surface-white);
+  border: 2.5px solid var(--ink-black);
+  box-shadow: 3px 3px 0 var(--ink-black);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.zine-nav__link:hover {
+  background: var(--electric-yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink-black);
+}
+
+.zine-nav__link:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink-black);
+}
+
+/* Brutalist Section Scaffolding */
+.zine-section {
+  padding: 44px 0;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section-kicker {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-bottom: 10px;
+  border: var(--border-solid);
+  box-shadow: 3px 3px 0 var(--ink-black);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.section-kicker--yellow {
+  background: var(--electric-yellow);
+  color: var(--ink-black);
+}
+
+.section-kicker--magenta {
+  background: var(--hot-magenta);
+  color: var(--ink-black);
+}
+
+.section-kicker--blue {
+  background: var(--cobalt-blue);
+  color: var(--surface-white);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.section-subtitle {
+  margin: 8px 0 0;
+  max-width: 68ch;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+/* Shared brutalist box & tactile button */
+.brutal-box {
+  background: var(--surface-white);
+  border: var(--border-solid);
+  box-shadow: var(--shadow-hard);
+  border-radius: var(--radius-sharp);
+}
+
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--electric-yellow);
+  color: var(--ink-black);
+  border: var(--border-solid);
+  box-shadow: var(--shadow-hard-sm);
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.brutal-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink-black);
+}
+
+.brutal-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink-black);
+}
+
+.brutal-btn--blue {
+  background: var(--cobalt-blue);
+  color: var(--surface-white);
+}
+
+.brutal-btn--magenta {
+  background: var(--hot-magenta);
+  color: var(--ink-black);
+}
+
+.brutal-btn--white {
+  background: var(--surface-white);
+  color: var(--ink-black);
+}
+
+/* Mobile 390px adjustments */
+@media (max-width: 640px) {
+  .zine-container {
+    padding: 0 14px;
+  }
+
+  .zine-masthead__inner {
+    padding: 10px 14px;
+  }
+
+  .zine-nav {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .zine-nav__link {
+    font-size: 0.72rem;
+    padding: 5px 8px;
+  }
+
+  .zine-section {
+    padding: 32px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

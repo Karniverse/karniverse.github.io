@@ -1,0 +1,313 @@
+---
+import type { ContactInfo, SocialLinkItem } from "@chameleon/content";
+
+interface Props {
+  contactInfo: ContactInfo;
+  socialList: SocialLinkItem[];
+  showSocials: boolean;
+}
+
+const { contactInfo, socialList, showSocials } = Astro.props;
+---
+
+<section id="dispatch-block" class="section-shell" aria-labelledby="dispatch-heading">
+  <div class="section-header-bar">
+    <div>
+      <span class="section-code">SEC 05 // TELEGRAPH &amp; DISPATCH</span>
+      <h2 id="dispatch-heading" class="section-heading">{contactInfo.title}</h2>
+    </div>
+    <span class="section-spec-note">TRANSMISSION TERMINAL // OPEN</span>
+  </div>
+
+  <div class="dispatch-sheet crop-box">
+    <div class="dispatch-primary">
+      <div class="dispatch-stamp-tag">PRIORITY DISPATCH // DIRECT LINE</div>
+      <p class="dispatch-subtitle">{contactInfo.subtitle}</p>
+
+      <div class="dispatch-terminal">
+        <div class="terminal-address-wrap">
+          <span class="terminal-label">SMTP // DIRECT INBOX</span>
+          <a class="terminal-email" href={`mailto:${contactInfo.email_address}`}>
+            {contactInfo.email_address}
+          </a>
+        </div>
+        <div class="terminal-actions">
+          <a class="dispatch-btn dispatch-btn--solid" href={`mailto:${contactInfo.email_address}`}>
+            SEND DISPATCH
+          </a>
+          <button
+            type="button"
+            id="copy-email-btn"
+            class="dispatch-btn dispatch-btn--ghost"
+            data-email={contactInfo.email_address}
+          >
+            COPY ADDRESS
+          </button>
+        </div>
+      </div>
+
+      <p id="copy-email-feedback" class="copy-feedback" aria-live="polite"></p>
+    </div>
+
+    {
+      showSocials && socialList.length > 0 && (
+        <div class="dispatch-channels">
+          <div class="channels-head">
+            <span>ROUTING MATRIX // {socialList.length} ACTIVE CHANNELS</span>
+            <span>EXTERNAL LINKS ↗</span>
+          </div>
+          <ul class="channels-grid">
+            {socialList.map((item, idx) => {
+              const isMail = item.url.startsWith("mailto:");
+              return (
+                <li>
+                  <a
+                    class="channel-card"
+                    href={item.url}
+                    target={isMail ? undefined : "_blank"}
+                    rel={isMail ? undefined : "noopener noreferrer"}
+                  >
+                    <div class="channel-top">
+                      <span class="channel-idx">R-{String(idx + 1).padStart(2, "0")}</span>
+                      <span class="channel-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <span class="channel-label">{item.label}</span>
+                    {item.handle && <span class="channel-handle">{item.handle}</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .dispatch-sheet {
+    background: var(--vellum-bg);
+    color: var(--ink-on-vellum);
+    border: 2px solid var(--ink-on-vellum);
+    outline: 1px solid var(--cyan-line);
+    outline-offset: 4px;
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+
+  .dispatch-primary {
+    padding: 24px;
+    border-right: 2px solid var(--ink-on-vellum);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--vellum-alt);
+  }
+
+  .dispatch-stamp-tag {
+    align-self: flex-start;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 3px 9px;
+    border: 1.5px solid var(--stamp-red);
+    color: var(--stamp-red);
+  }
+
+  .dispatch-subtitle {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--ink-on-vellum);
+  }
+
+  .dispatch-terminal {
+    margin-top: auto;
+    padding: 14px;
+    border: 1.5px solid var(--ink-on-vellum);
+    background: var(--vellum-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .terminal-address-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .terminal-label {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted-vellum);
+  }
+
+  .terminal-email {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink-on-vellum);
+    word-break: break-all;
+    text-decoration: underline;
+    text-decoration-color: var(--brass);
+    text-underline-offset: 4px;
+  }
+
+  .terminal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .dispatch-btn {
+    appearance: none;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 8px 13px;
+    border: 2px solid var(--ink-on-vellum);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+
+  .dispatch-btn--solid {
+    background: var(--brass);
+    color: var(--brass-ink);
+  }
+
+  .dispatch-btn--solid:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 var(--ink-on-vellum);
+  }
+
+  .dispatch-btn--ghost {
+    background: transparent;
+    color: var(--ink-on-vellum);
+  }
+
+  .dispatch-btn--ghost:hover,
+  .dispatch-btn--ghost.is-copied {
+    background: var(--ink-on-vellum);
+    color: var(--vellum-bg);
+  }
+
+  .copy-feedback {
+    margin: 0;
+    min-height: 1.2em;
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--stamp-red);
+  }
+
+  .dispatch-channels {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .channels-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted-vellum);
+    border-bottom: 1px dashed var(--ink-muted-vellum);
+    padding-bottom: 8px;
+  }
+
+  .channels-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .channel-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    padding: 10px 11px;
+    border: 1.5px solid var(--ink-on-vellum);
+    background: var(--vellum-alt);
+    color: var(--ink-on-vellum);
+    text-decoration: none;
+    transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .channel-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--ink-on-vellum);
+    border-color: var(--brass-dark);
+    background: var(--vellum-bg);
+  }
+
+  .channel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--brass-dark);
+  }
+
+  html[data-layer="night"] .channel-top {
+    color: var(--brass);
+  }
+
+  .channel-label {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-on-vellum);
+  }
+
+  .channel-handle {
+    font-size: 0.75rem;
+    color: var(--ink-muted-vellum);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 960px) {
+    .dispatch-sheet {
+      grid-template-columns: 1fr;
+    }
+    .dispatch-primary {
+      border-right: 0;
+      border-bottom: 2px solid var(--ink-on-vellum);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .channels-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 400px) {
+    .channels-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

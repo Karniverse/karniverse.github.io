@@ -1,0 +1,507 @@
+---
+import type { EducationInfo, GreetingData } from "@chameleon/content";
+import { resolveSharedAsset } from "@chameleon/content";
+
+interface Props {
+  greeting: GreetingData;
+  educationInfo: EducationInfo;
+  isHireable: boolean;
+  buildBase: string;
+}
+
+const { greeting, educationInfo, isHireable, buildBase } = Astro.props;
+---
+
+<section id="title-block" class="section-shell" aria-labelledby="title-block-heading">
+  <div class="title-block-sheet crop-box">
+    <!-- Top ISO Engineering Sheet Strip -->
+    <div class="tb-strip">
+      <div class="tb-cell">
+        <span class="tb-label">DRAWN BY</span>
+        <span class="tb-value">{greeting.username}</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-label">PROJECTION</span>
+        <span class="tb-value">THIRD ANGLE // ISO-E</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-label">TOLERANCE</span>
+        <span class="tb-value">±0.02 mm</span>
+      </div>
+      <div class="tb-cell">
+        <span class="tb-label">FIELD STATUS</span>
+        <span class={`tb-status ${isHireable ? "is-open" : "is-standby"}`}>
+          {isHireable ? "AVAILABLE FOR COMMISSION" : "SELECTIVE / STANDBY"}
+        </span>
+      </div>
+    </div>
+
+    <div class="tb-grid">
+      <!-- Left: Primary Greeting & Narrative Specification -->
+      {
+        greeting.displayGreeting && (
+          <div class="tb-main">
+            <div class="tb-eyebrow">
+              <span>SHEET 01 // ENGINEER PROFILE &amp; GENERAL NOTES</span>
+            </div>
+            <h1 id="title-block-heading" class="tb-title">
+              {greeting.title}
+            </h1>
+            <p class="tb-subtitle">{greeting.subTitle}</p>
+
+            <div class="tb-actions">
+              <a class="tb-btn tb-btn--primary" href="#dispatch-block">
+                OPEN DISPATCH CHANNEL
+              </a>
+              <a class="tb-btn tb-btn--outline" href="#brass-plates">
+                INSPECT FIELD PLATES
+              </a>
+              {greeting.resumeLink && (
+                <a
+                  class="tb-btn tb-btn--outline"
+                  href={greeting.resumeLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  EXPORT DOSSIER [PDF]
+                </a>
+              )}
+            </div>
+          </div>
+        )
+      }
+
+      <!-- Right: Stamped Mechanical Engineer Seal & Education Info -->
+      {
+        educationInfo.display && educationInfo.schools.length > 0 && (
+          <aside class="tb-seal-panel" aria-label="Mechanical Engineering Credentials">
+            <div class="seal-header">
+              <span class="seal-code">CERT // MECH-ENG</span>
+              <span class="seal-stamp-pill">VERIFIED SEAL</span>
+            </div>
+
+            {educationInfo.schools.map((school) => {
+              const logoUrl = resolveSharedAsset(school.logo, buildBase);
+              return (
+                <article class="school-card">
+                  <div class="school-top">
+                    <div class="seal-medallion">
+                      <img
+                        src={logoUrl}
+                        data-shared-asset={school.logo}
+                        alt={`${school.schoolName} crest`}
+                        width="64"
+                        height="64"
+                        loading="eager"
+                      />
+                    </div>
+                    <div class="school-meta">
+                      <h2 class="school-name">{school.schoolName}</h2>
+                      <p class="school-degree">{school.subHeader}</p>
+                      <span class="school-duration">{school.duration}</span>
+                    </div>
+                  </div>
+
+                  <p class="school-desc">{school.desc}</p>
+
+                  {school.descBullets.length > 0 && (
+                    <ul class="school-bullets">
+                      {school.descBullets.map((bullet) => (
+                        <li>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              );
+            })}
+
+            <!-- Inked Mechanical Engineer Inspection Stamp SVG -->
+            <div class="ink-stamp" aria-hidden="true">
+              <svg viewBox="0 0 140 140" width="112" height="112" class="ink-stamp-svg">
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="62"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-dasharray="6 3"
+                />
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="52"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  id="stamp-arc-top"
+                  d="M 22,70 A 48,48 0 1,1 118,70"
+                  fill="none"
+                />
+                <text
+                  fill="currentColor"
+                  font-size="9.5"
+                  font-weight="700"
+                  letter-spacing="2.2"
+                >
+                  <textPath href="#stamp-arc-top" startOffset="50%" text-anchor="middle">
+                    B.E. MECHANICAL ENG
+                  </textPath>
+                </text>
+                <text
+                  x="70"
+                  y="66"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-size="11"
+                  font-weight="700"
+                  letter-spacing="1.2"
+                >
+                  CGPA 8.2
+                </text>
+                <text
+                  x="70"
+                  y="81"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-size="8.5"
+                  font-weight="700"
+                  letter-spacing="1.5"
+                >
+                  2009–2013
+                </text>
+                <line x1="34" y1="89" x2="106" y2="89" stroke="currentColor" stroke-width="1.2" />
+                <text
+                  x="70"
+                  y="102"
+                  text-anchor="middle"
+                  fill="currentColor"
+                  font-size="7.5"
+                  font-weight="700"
+                  letter-spacing="1.5"
+                >
+                  ANNA UNIV
+                </text>
+              </svg>
+            </div>
+          </aside>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .title-block-sheet {
+    background: var(--vellum-bg);
+    color: var(--ink-on-vellum);
+    border: 2px solid var(--ink-on-vellum);
+    outline: 1px solid var(--cyan-line);
+    outline-offset: 5px;
+    box-shadow: var(--shadow-card);
+    margin-top: 22px;
+  }
+
+  .tb-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 2px solid var(--ink-on-vellum);
+    background: var(--vellum-alt);
+  }
+
+  .tb-cell {
+    padding: 8px 12px;
+    border-right: 1px solid var(--ink-on-vellum);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tb-cell:last-child {
+    border-right: 0;
+  }
+
+  .tb-label {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted-vellum);
+  }
+
+  .tb-value,
+  .tb-status {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-on-vellum);
+  }
+
+  .tb-status.is-open {
+    color: #0b6e4f;
+  }
+
+  .tb-status.is-standby {
+    color: var(--brass-dark);
+  }
+
+  html[data-layer="night"] .tb-status.is-standby {
+    color: var(--brass);
+  }
+
+  .tb-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .tb-main {
+    padding: 28px 26px;
+    border-right: 2px solid var(--ink-on-vellum);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .tb-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--brass-dark);
+    border-bottom: 1px dashed var(--ink-muted-vellum);
+    padding-bottom: 6px;
+  }
+
+  html[data-layer="night"] .tb-eyebrow {
+    color: var(--brass);
+  }
+
+  .tb-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.2vw, 3.15rem);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-on-vellum);
+  }
+
+  .tb-subtitle {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink-on-vellum);
+    max-width: 62ch;
+  }
+
+  .tb-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 6px;
+  }
+
+  .tb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    border: 2px solid var(--ink-on-vellum);
+    transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .tb-btn--primary {
+    background: var(--brass);
+    color: var(--brass-ink);
+  }
+
+  .tb-btn--primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--ink-on-vellum);
+  }
+
+  .tb-btn--outline {
+    background: transparent;
+    color: var(--ink-on-vellum);
+  }
+
+  .tb-btn--outline:hover {
+    background: var(--ink-on-vellum);
+    color: var(--vellum-bg);
+  }
+
+  /* Mechanical Engineer Seal Panel */
+  .tb-seal-panel {
+    position: relative;
+    padding: 22px 22px 26px;
+    background: linear-gradient(180deg, var(--vellum-bg) 0%, var(--vellum-alt) 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .seal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid var(--ink-on-vellum);
+    padding-bottom: 8px;
+  }
+
+  .seal-code {
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted-vellum);
+  }
+
+  .seal-stamp-pill {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border: 1.5px solid var(--stamp-red);
+    color: var(--stamp-red);
+    transform: rotate(-2deg);
+  }
+
+  .school-card {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .school-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .seal-medallion {
+    flex: 0 0 68px;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2px solid var(--brass);
+    padding: 3px;
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1px var(--ink-on-vellum);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .seal-medallion img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+
+  .school-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink-on-vellum);
+  }
+
+  .school-degree {
+    margin: 3px 0 4px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink-muted-vellum);
+  }
+
+  .school-duration {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    background: var(--brass);
+    color: var(--brass-ink);
+  }
+
+  .school-desc {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ink-on-vellum);
+  }
+
+  .school-bullets {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--ink-on-vellum);
+  }
+
+  .school-bullets li + li {
+    margin-top: 4px;
+  }
+
+  .ink-stamp {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    color: var(--stamp-red);
+    opacity: 0.24;
+    transform: rotate(-11deg);
+    pointer-events: none;
+  }
+
+  @media (max-width: 920px) {
+    .tb-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tb-cell:nth-child(2) {
+      border-right: 0;
+    }
+    .tb-cell:nth-child(1),
+    .tb-cell:nth-child(2) {
+      border-bottom: 1px solid var(--ink-on-vellum);
+    }
+    .tb-grid {
+      grid-template-columns: 1fr;
+    }
+    .tb-main {
+      border-right: 0;
+      border-bottom: 2px solid var(--ink-on-vellum);
+      padding: 22px 18px;
+    }
+    .tb-seal-panel {
+      padding: 20px 18px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .tb-strip {
+      grid-template-columns: 1fr;
+    }
+    .tb-cell {
+      border-right: 0;
+      border-bottom: 1px solid var(--ink-on-vellum);
+    }
+    .tb-cell:last-child {
+      border-bottom: 0;
+    }
+  }
+</style>

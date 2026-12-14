@@ -1,0 +1,84 @@
+---
+import { normalizeBase, portfolioData } from "@chameleon/content";
+import DraftingLayout from "../layouts/DraftingLayout.astro";
+import DraftingToolbar from "../components/DraftingToolbar.astro";
+import TitleBlock from "../components/TitleBlock.astro";
+import SchematicSkills from "../components/SchematicSkills.astro";
+import VernierGauges from "../components/VernierGauges.astro";
+import BrassPlates from "../components/BrassPlates.astro";
+import DispatchBlock from "../components/DispatchBlock.astro";
+
+const buildBase = normalizeBase(import.meta.env.PUBLIC_CHAMELEON_BASE || "/");
+
+const showSkills = portfolioData.skillsSection.display;
+const showVernier = portfolioData.techStack.viewSkillBars;
+const showExperience = portfolioData.workExperiences.display;
+const showSocials = portfolioData.socialMediaLinks.display;
+---
+
+<DraftingLayout
+  title={`${portfolioData.greeting.username} // Drafting Table — Architectural Blueprint`}
+  description={portfolioData.skillsSection.subTitle}
+>
+  <DraftingToolbar
+    showSkills={showSkills}
+    showVernier={showVernier}
+    showExperience={showExperience}
+  />
+
+  <main id="main-content">
+    <TitleBlock
+      greeting={portfolioData.greeting}
+      educationInfo={portfolioData.educationInfo}
+      isHireable={portfolioData.isHireable}
+      buildBase={buildBase}
+    />
+
+    {showSkills && <SchematicSkills skillsSection={portfolioData.skillsSection} />}
+
+    {showVernier && <VernierGauges techStack={portfolioData.techStack} />}
+
+    {
+      showExperience && (
+        <BrassPlates
+          workExperiences={portfolioData.workExperiences}
+          buildBase={buildBase}
+        />
+      )
+    }
+
+    <DispatchBlock
+      contactInfo={portfolioData.contactInfo}
+      socialList={portfolioData.socialList}
+      showSocials={showSocials}
+    />
+  </main>
+
+  <footer class="sheet-footer">
+    <div class="footer-rule">
+      <span>DWG MK-01 // ASTRO 5 STATIC DRAFTING TABLE</span>
+      <span>ENGINEERED BY {portfolioData.greeting.username.toUpperCase()} // ALL DIMENSIONS IN MM</span>
+    </div>
+  </footer>
+</DraftingLayout>
+
+<style>
+  .sheet-footer {
+    margin-top: 44px;
+    padding-top: 16px;
+    padding-bottom: 24px;
+    border-top: 2px solid var(--cyan-line);
+  }
+
+  .footer-rule {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted-table);
+  }
+</style>

@@ -1,0 +1,246 @@
+---
+interface Props {
+  showSkills: boolean;
+  showVernier: boolean;
+  showExperience: boolean;
+}
+
+const { showSkills, showVernier, showExperience } = Astro.props;
+---
+
+<header class="cad-toolbar">
+  <div class="cad-toolbar-inner">
+    <div class="cad-meta-group">
+      <div class="cad-badge">
+        <span class="cad-dot" aria-hidden="true"></span>
+        <span class="cad-dwg">DWG // MK-01</span>
+      </div>
+      <div class="coord-hud" aria-live="off" title="Live Crosshair Coordinate HUD">
+        <span class="coord-label">X:</span>
+        <span id="hud-coord-x" class="coord-val">0000</span>
+        <span class="coord-sep" aria-hidden="true">|</span>
+        <span class="coord-label">Y:</span>
+        <span id="hud-coord-y" class="coord-val">0000</span>
+        <span class="coord-unit">mm</span>
+      </div>
+      <span id="layer-status-readout" class="layer-telemetry">PRUSSIAN BLUEPRINT // 081E3E</span>
+    </div>
+
+    <nav class="cad-nav" aria-label="Blueprint sections">
+      <a href="#title-block">01 TITLE</a>
+      {showSkills && <a href="#schematic-skills">02 SPECS</a>}
+      {showVernier && <a href="#vernier-gauges">03 VERNIER</a>}
+      {showExperience && <a href="#brass-plates">04 PLATES</a>}
+      <a href="#dispatch-block">05 DISPATCH</a>
+    </nav>
+
+    <div class="layer-switcher" role="group" aria-label="Drafting surface layer switcher">
+      <button
+        type="button"
+        class="layer-btn is-active"
+        data-layer-btn="blueprint"
+        aria-pressed="true"
+      >
+        BLUEPRINT
+      </button>
+      <button
+        type="button"
+        class="layer-btn"
+        data-layer-btn="vellum"
+        aria-pressed="false"
+      >
+        TRACING VELLUM
+      </button>
+      <button
+        type="button"
+        class="layer-btn"
+        data-layer-btn="night"
+        aria-pressed="false"
+      >
+        NIGHT CALIBRATION
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .cad-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    margin: 0 -18px;
+    padding: 10px 18px;
+    background: var(--toolbar-bg);
+    border-bottom: 2px solid var(--brass);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px);
+  }
+
+  .cad-toolbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+
+  .cad-meta-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cad-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 9px;
+    border: 1px solid var(--brass);
+    background: var(--bg-table-deep);
+    color: var(--brass);
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  html[data-layer="vellum"] .cad-badge {
+    background: #0b2545;
+    color: #f5c969;
+  }
+
+  .cad-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brass);
+  }
+
+  .coord-hud {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border: 1px solid var(--cyan-line);
+    background: rgba(103, 183, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-on-table);
+  }
+
+  .coord-label {
+    color: var(--cyan-bright);
+  }
+
+  .coord-val {
+    min-width: 4ch;
+    text-align: right;
+  }
+
+  .coord-sep {
+    opacity: 0.5;
+  }
+
+  .coord-unit {
+    font-size: 0.72rem;
+    opacity: 0.78;
+  }
+
+  .layer-telemetry {
+    display: none;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted-table);
+  }
+
+  @media (min-width: 1120px) {
+    .layer-telemetry {
+      display: inline-block;
+    }
+  }
+
+  .cad-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cad-nav a {
+    color: var(--ink-on-table);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .cad-nav a:hover {
+    border-color: var(--cyan-line);
+    color: var(--cyan-bright);
+    background: rgba(103, 183, 255, 0.08);
+  }
+
+  .layer-switcher {
+    display: inline-flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--cyan-line);
+    background: var(--bg-table-deep);
+  }
+
+  html[data-layer="vellum"] .layer-switcher {
+    background: #fffdf7;
+    border-color: #0b2545;
+  }
+
+  .layer-btn {
+    appearance: none;
+    border: 0;
+    border-right: 1px solid var(--cyan-line);
+    background: transparent;
+    color: var(--ink-on-table);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .layer-btn:last-child {
+    border-right: 0;
+  }
+
+  .layer-btn:hover {
+    background: rgba(103, 183, 255, 0.15);
+  }
+
+  .layer-btn.is-active {
+    background: var(--brass);
+    color: var(--brass-ink);
+  }
+
+  @media (max-width: 640px) {
+    .cad-toolbar {
+      margin: 0 -12px;
+      padding: 8px 12px;
+    }
+    .cad-nav {
+      width: 100%;
+      justify-content: flex-start;
+    }
+    .layer-switcher {
+      width: 100%;
+    }
+    .layer-btn {
+      flex: 1 1 auto;
+      padding: 7px 6px;
+      font-size: 0.68rem;
+    }
+  }
+</style>

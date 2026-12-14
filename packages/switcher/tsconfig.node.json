@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist-node",
+    "rootDir": "./src",
+    "declaration": true
+  },
+  "include": ["src/head-guard.ts", "src/state.ts"]
+}

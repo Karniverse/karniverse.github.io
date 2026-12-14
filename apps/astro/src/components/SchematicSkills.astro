@@ -1,0 +1,311 @@
+---
+import type { SkillsSection } from "@chameleon/content";
+
+interface Props {
+  skillsSection: SkillsSection;
+}
+
+const { skillsSection } = Astro.props;
+
+function getGlyphType(skillName: string): string {
+  const key = skillName.toLowerCase();
+  if (key.includes("python")) return "python";
+  if (key.includes("arduino")) return "chip";
+  if (key.includes("html")) return "html";
+  if (key.includes("css")) return "css";
+  if (key.includes("javascript") || key === "js") return "js";
+  if (key.includes("react")) return "react";
+  if (key.includes("node")) return "node";
+  if (key.includes("npm")) return "npm";
+  return "ic";
+}
+---
+
+<section id="schematic-skills" class="section-shell" aria-labelledby="skills-heading">
+  <div class="section-header-bar">
+    <div>
+      <span class="section-code">SEC 02 // SCHEMATIC CALLOUTS</span>
+      <h2 id="skills-heading" class="section-heading">{skillsSection.title}</h2>
+    </div>
+    <span class="section-spec-note">{skillsSection.subTitle}</span>
+  </div>
+
+  <div class="callout-grid">
+    {
+      skillsSection.skills.map((line, index) => {
+        const cleanLine = line.replace(/^⚡\s*/, "");
+        const idx = String(index + 1).padStart(2, "0");
+        return (
+          <article class="callout-card crop-box">
+            <div class="callout-top">
+              <span class="callout-ref">CALLOUT A-{idx}</span>
+              <span class="callout-leader" aria-hidden="true"></span>
+              <span class="callout-node" aria-hidden="true">◉</span>
+            </div>
+            <p class="callout-text">{cleanLine}</p>
+            <div class="callout-footer">
+              <span>SPEC: FIELD-VERIFIED</span>
+              <span>TOL: NOMINAL</span>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  <div class="component-bay" aria-label="Software and hardware stack components">
+    <div class="bay-header">
+      <span class="bay-title">IC COMPONENT BAY // SOFTWARE &amp; HARDWARE TOOLCHAIN</span>
+      <span class="bay-count">{skillsSection.softwareSkills.length} MODULES MOUNTED</span>
+    </div>
+
+    <ul class="pinout-grid">
+      {
+        skillsSection.softwareSkills.map((skill, idx) => {
+          const pin = `P${String(idx + 1).padStart(2, "0")}`;
+          const glyph = getGlyphType(skill.skillName);
+          return (
+            <li class="pinout-chip">
+              <span class="chip-pin">{pin}</span>
+              <span class="chip-glyph" aria-hidden="true">
+                {glyph === "python" && (
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 3c-3.5 0-4 1.6-4 3.5V9h5v1H6.5C4.5 10 3 11.4 3 14s1.5 4 3.5 4H8v-2.2c0-1.9 1.4-3.3 3.3-3.3h4.2c1.4 0 2.5-1.1 2.5-2.5V6.5C18 4.6 16.2 3 12 3Z" />
+                    <path d="M12 21c3.5 0 4-1.6 4-3.5V15h-5v-1h6.5c2 0 3.5-1.4 3.5-4s-1.5-4-3.5-4H16v2.2c0 1.9-1.4 3.3-3.3 3.3H8.5C7.1 11.5 6 12.6 6 14v3.5C6 19.4 7.8 21 12 21Z" />
+                    <circle cx="10" cy="6" r="0.9" fill="currentColor" />
+                    <circle cx="14" cy="18" r="0.9" fill="currentColor" />
+                  </svg>
+                )}
+                {glyph === "chip" && (
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="7" y="7" width="10" height="10" rx="1" />
+                    <rect x="10" y="10" width="4" height="4" />
+                    <path d="M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4" />
+                  </svg>
+                )}
+                {glyph === "html" && (
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5L4 3Z" />
+                    <path d="M8 8h8l-.4 4H8.6l.3 3.5L12 16.5l3.1-1 .3-2.5" />
+                  </svg>
+                )}
+                {glyph === "css" && (
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5L4 3Z" />
+                    <path d="M8 8h8l-.6 3.5H9.5l5.6 1.5-.5 3L12 17l-2.8-.9" />
+                  </svg>
+                )}
+                {glyph === "js" && (
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="18" height="18" />
+                    <path d="M10 10v6.5c0 1-.6 1.5-1.6 1.5-.8 0-1.3-.3-1.7-.9" />
+                    <path d="M17.5 11.4c-.4-.8-1.1-1.2-2-1.2-1 0-1.7.6-1.7 1.4 0 1 .9 1.3 2 1.7 1.1.4 2 .8 2 2 0 1.2-1 2-2.3 2-1.2 0-2-.5-2.5-1.4" />
+                  </svg>
+                )}
+                {glyph === "react" && (
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+                    <ellipse cx="12" cy="12" rx="9" ry="3.8" />
+                    <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" />
+                    <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" />
+                  </svg>
+                )}
+                {glyph === "node" && (
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polygon points="12 2.5 20.5 7.2 20.5 16.8 12 21.5 3.5 16.8 3.5 7.2" />
+                    <path d="M9.5 14.5v-5l5 5v-5" />
+                  </svg>
+                )}
+                {glyph === "npm" && (
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="7" width="18" height="10" />
+                    <path d="M7.5 17v-6.5h2V17M12 10.5v6.5m0-6.5h2.5v4.5H12M17 10.5V17" />
+                  </svg>
+                )}
+                {glyph === "ic" && (
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="6" y="6" width="12" height="12" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                )}
+              </span>
+              <span class="chip-name">{skill.skillName}</span>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .callout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .callout-card {
+    background: var(--vellum-bg);
+    color: var(--ink-on-vellum);
+    border: 1.5px solid var(--ink-on-vellum);
+    outline: 1px solid var(--cyan-line);
+    outline-offset: 3px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .callout-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .callout-ref {
+    font-family: var(--font-display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 2px 7px;
+    background: var(--brass);
+    color: var(--brass-ink);
+    white-space: nowrap;
+  }
+
+  .callout-leader {
+    flex: 1 1 auto;
+    height: 1px;
+    border-top: 1.5px dashed var(--ink-muted-vellum);
+  }
+
+  .callout-node {
+    font-size: 0.85rem;
+    color: var(--brass-dark);
+  }
+
+  html[data-layer="night"] .callout-node {
+    color: var(--brass);
+  }
+
+  .callout-text {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    font-weight: 700;
+    color: var(--ink-on-vellum);
+  }
+
+  .callout-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--ink-muted-vellum);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted-vellum);
+  }
+
+  /* IC Component Bay */
+  .component-bay {
+    margin-top: 20px;
+    border: 1.5px solid var(--cyan-line);
+    background: var(--plate-bg);
+    color: var(--plate-ink);
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .bay-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed var(--cyan-line);
+  }
+
+  .bay-title {
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--brass);
+  }
+
+  .bay-count {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--plate-muted);
+  }
+
+  .pinout-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+  }
+
+  .pinout-chip {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 10px 12px;
+    border: 1px solid var(--cyan-line);
+    background: rgba(255, 255, 255, 0.04);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .pinout-chip:hover {
+    border-color: var(--brass);
+    transform: translateY(-2px);
+  }
+
+  .chip-pin {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--brass);
+  }
+
+  .chip-glyph {
+    color: var(--cyan-bright);
+    display: grid;
+    place-items: center;
+  }
+
+  html[data-layer="vellum"] .chip-glyph {
+    color: #9ad1ff;
+  }
+
+  .chip-name {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--plate-ink);
+  }
+
+  @media (max-width: 900px) {
+    .callout-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

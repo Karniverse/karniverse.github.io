@@ -1,0 +1,328 @@
+---
+import type { TechStackSection } from "@chameleon/content";
+
+interface Props {
+  techStack: TechStackSection;
+}
+
+const { techStack } = Astro.props;
+const firstItem = techStack.experience[0];
+---
+
+<section id="vernier-gauges" class="section-shell" aria-labelledby="vernier-heading">
+  <div class="section-header-bar">
+    <div>
+      <span class="section-code">SEC 03 // VERNIER CALIPER GAUGES</span>
+      <h2 id="vernier-heading" class="section-heading">Proficiency &amp; Calibration</h2>
+    </div>
+    <span class="section-spec-note">METRIC SCALE 0–100 // HOVER OR FOCUS TO INSPECT</span>
+  </div>
+
+  <div class="vernier-board crop-box">
+    <div class="vernier-inspector" aria-live="polite">
+      <div class="inspector-cell">
+        <span class="inspector-label">ACTIVE PROBE</span>
+        <span id="caliper-inspect-stack" class="inspector-value">
+          {firstItem ? firstItem.Stack : "NONE"}
+        </span>
+      </div>
+      <div class="inspector-cell inspector-cell--right">
+        <span class="inspector-label">MICROMETER READOUT</span>
+        <span id="caliper-inspect-val" class="inspector-readout">
+          {firstItem ? `${firstItem.numericValue}% (±0.5%)` : "0%"}
+        </span>
+      </div>
+    </div>
+
+    <div class="caliper-list">
+      {
+        techStack.experience.map((item, idx) => {
+          const clamped = Math.max(0, Math.min(100, item.numericValue));
+          const channel = `CH-${String(idx + 1).padStart(2, "0")}`;
+          return (
+            <div
+              class={`caliper-row ${idx === 0 ? "is-inspected" : ""}`}
+              tabindex="0"
+              role="button"
+              data-caliper-row
+              data-stack={item.Stack}
+              data-val={String(clamped)}
+              aria-label={`${item.Stack}: ${item.progressPercentage}`}
+            >
+              <div class="caliper-meta">
+                <div class="caliper-title-wrap">
+                  <span class="caliper-ch">{channel}</span>
+                  <span class="caliper-name">{item.Stack}</span>
+                </div>
+                <span class="caliper-pct">{item.progressPercentage}</span>
+              </div>
+
+              <div class="caliper-track-wrap">
+                <div class="caliper-ruler" aria-hidden="true">
+                  <div class="caliper-ticks"></div>
+                  <div
+                    class="caliper-beam"
+                    style={`width: ${clamped}%;`}
+                  ></div>
+                  <div
+                    class="caliper-jaw"
+                    style={`left: ${clamped}%;`}
+                  >
+                    <span class="jaw-pin"></span>
+                    <span class="jaw-window">{clamped}</span>
+                  </div>
+                </div>
+                <div class="caliper-scale-labels" aria-hidden="true">
+                  <span>00</span>
+                  <span>25</span>
+                  <span>50</span>
+                  <span>75</span>
+                  <span>100</span>
+                </div>
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .vernier-board {
+    background: var(--vellum-bg);
+    color: var(--ink-on-vellum);
+    border: 2px solid var(--ink-on-vellum);
+    outline: 1px solid var(--cyan-line);
+    outline-offset: 4px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .vernier-inspector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 12px 18px;
+    background: var(--plate-bg);
+    color: var(--plate-ink);
+    border-bottom: 2px solid var(--brass);
+  }
+
+  .inspector-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .inspector-cell--right {
+    text-align: right;
+  }
+
+  .inspector-label {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--brass);
+  }
+
+  .inspector-value {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--plate-ink);
+  }
+
+  .inspector-readout {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cyan-bright);
+  }
+
+  html[data-layer="vellum"] .inspector-readout {
+    color: #9ad1ff;
+  }
+
+  .caliper-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .caliper-row {
+    padding: 16px 18px 18px;
+    border-bottom: 1px solid rgba(14, 28, 47, 0.22);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  html[data-layer="night"] .caliper-row {
+    border-bottom-color: rgba(103, 183, 255, 0.2);
+  }
+
+  .caliper-row:last-child {
+    border-bottom: 0;
+  }
+
+  .caliper-row:hover,
+  .caliper-row.is-inspected {
+    background: var(--vellum-alt);
+  }
+
+  .caliper-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .caliper-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .caliper-ch {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 2px 6px;
+    border: 1px solid var(--ink-on-vellum);
+    background: var(--vellum-bg);
+    color: var(--ink-on-vellum);
+  }
+
+  .caliper-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink-on-vellum);
+  }
+
+  .caliper-pct {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    background: var(--brass);
+    color: var(--brass-ink);
+    flex-shrink: 0;
+  }
+
+  .caliper-track-wrap {
+    position: relative;
+  }
+
+  .caliper-ruler {
+    position: relative;
+    height: 30px;
+    border: 1.5px solid var(--ink-on-vellum);
+    background: #e5decb;
+    overflow: visible;
+  }
+
+  html[data-layer="night"] .caliper-ruler {
+    background: #081326;
+    border-color: var(--cyan-line);
+  }
+
+  .caliper-ticks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        rgba(14, 28, 47, 0.45) 0 1px,
+        transparent 1px 5%
+      ),
+      repeating-linear-gradient(
+        to right,
+        rgba(14, 28, 47, 0.75) 0 1.5px,
+        transparent 1.5px 25%
+      );
+    background-size: 100% 35%, 100% 60%;
+    background-repeat: no-repeat;
+    background-position: top left;
+  }
+
+  html[data-layer="night"] .caliper-ticks {
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        rgba(154, 209, 255, 0.35) 0 1px,
+        transparent 1px 5%
+      ),
+      repeating-linear-gradient(
+        to right,
+        rgba(154, 209, 255, 0.7) 0 1.5px,
+        transparent 1.5px 25%
+      );
+  }
+
+  .caliper-beam {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 11px;
+    background: linear-gradient(90deg, #1b4d89 0%, var(--brass) 100%);
+    border-top: 1px solid var(--ink-on-vellum);
+    transition: width 0.35s ease;
+  }
+
+  .caliper-jaw {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .jaw-pin {
+    width: 3px;
+    height: 100%;
+    background: var(--stamp-red);
+  }
+
+  .jaw-window {
+    position: absolute;
+    top: -11px;
+    font-family: var(--font-display);
+    font-size: 0.64rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 2px 4px;
+    background: var(--ink-on-vellum);
+    color: var(--vellum-bg);
+    border: 1px solid var(--brass);
+  }
+
+  .caliper-scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-muted-vellum);
+  }
+
+  @media (max-width: 640px) {
+    .inspector-cell--right {
+      text-align: left;
+    }
+    .caliper-row {
+      padding: 14px 12px 16px;
+    }
+  }
+</style>
