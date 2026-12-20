@@ -54,37 +54,47 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
     sourceIndex: 0,
     channelId: "CH-01B // GRADUATION",
     freqBase: 413,
-    phaseNote: "Top Performer • CGPA 8.2 & Molecular Mfg."
+    phaseNote: "First Class Distinction • CGPA 8.2"
   },
   {
     tick: 2,
     yearLabel: "2019",
     shortLabel: "2019",
     kind: "work",
-    sourceIndex: 2,
+    sourceIndex: 3,
     channelId: "CH-02 // OPERATIONS",
     freqBase: 619,
-    phaseNote: "OffShore Team Manager & Virtual Admin"
+    phaseNote: "Offshore Team Manager & Operations Admin"
   },
   {
     tick: 3,
     yearLabel: "2024",
     shortLabel: "2024",
     kind: "work",
-    sourceIndex: 1,
+    sourceIndex: 2,
     channelId: "CH-03 // GENERATIVE AI",
     freqBase: 824,
-    phaseNote: "Freelance AI Image Generator"
+    phaseNote: "Freelance AI Media & Prompt Specialist"
   },
   {
     tick: 4,
+    yearLabel: "2025",
+    shortLabel: "2025",
+    kind: "work",
+    sourceIndex: 1,
+    channelId: "CH-04 // QA SIGNAL",
+    freqBase: 940,
+    phaseNote: "Freelance Video Game Playtester"
+  },
+  {
+    tick: 5,
     yearLabel: "PRESENT",
     shortLabel: "NOW",
     kind: "work",
     sourceIndex: 0,
-    channelId: "CH-04 // QA SIGNAL",
-    freqBase: 1025,
-    phaseNote: "Freelance Video Game Playtester"
+    channelId: "CH-05 // FULL-STACK",
+    freqBase: 1080,
+    phaseNote: "Independent Full-Stack & Systems Developer"
   }
 ];
 
@@ -95,7 +105,7 @@ const initialReducedMotion =
 const [signalPulses, setSignalPulses] = createSignal(1);
 const [lastSource, setLastSource] = createSignal("RACK INIT");
 const [activeSkillIndex, setActiveSkillIndex] = createSignal<number | null>(1);
-const [activeTimelineTick, setActiveTimelineTick] = createSignal(4);
+const [activeTimelineTick, setActiveTimelineTick] = createSignal(5);
 const [oscWaveMode, setOscWaveMode] = createSignal<WaveMode>("SINE");
 const [focusedTechIndex, setFocusedTechIndex] = createSignal<number | null>(null);
 const [prefersReducedMotion, setPrefersReducedMotion] = createSignal(initialReducedMotion);
@@ -156,7 +166,7 @@ export const activePatchRoute = createMemo<PatchRoute | null>(() => {
 });
 
 export const activeMilestone = createMemo<TimelineMilestone>(() => {
-  return TIMELINE_MILESTONES[activeTimelineTick()] ?? TIMELINE_MILESTONES[4];
+  return TIMELINE_MILESTONES[activeTimelineTick()] ?? TIMELINE_MILESTONES[5];
 });
 
 export const activeFreqHz = createMemo<number>(() => {

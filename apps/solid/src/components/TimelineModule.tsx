@@ -92,7 +92,7 @@ export const TimelineModule: Component = () => {
     const list: ChannelPayload[] = [];
     if (workExperiences.display) {
       workExperiences.experience.forEach((job, idx) => {
-        const tickMap = idx === 0 ? 4 : idx === 1 ? 3 : 2;
+        const tickMap = idx === 0 ? 5 : idx === 1 ? 4 : idx === 2 ? 3 : 2;
         list.push({
           kind: "work",
           badge: `WORK-0${idx + 1}`,

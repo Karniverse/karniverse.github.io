@@ -313,7 +313,7 @@ export class MoriSanctuary extends LitElement {
             style="min-height:36px;padding:6px 14px;font-size:0.8rem;"
             @click=${() => (this.showAllWaypoints = !this.showAllWaypoints)}
           >
-            ${this.showAllWaypoints ? "Focus Selected Stop" : "Show All 4 Stops"}
+            ${this.showAllWaypoints ? "Focus Selected Stop" : `Show All ${items.length} Stops`}
           </button>
         </div>
 
