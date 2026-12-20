@@ -72,6 +72,46 @@ export const SkillIcon: Component<{ name: string; class?: string }> = (props) =>
     );
   }
 
+  if (key() === "typescript" || key() === "ts") {
+    return (
+      <svg viewBox="0 0 24 24" class={props.class} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2.5" />
+        <path d="M6.5 11.5h5M9 11.5v6.5" />
+        <path d="M17.2 12.4c-.4-.6-1-.9-1.8-.9-1.1 0-1.9.6-1.9 1.5 0 1 .8 1.3 1.9 1.7 1.1.3 1.9.7 1.9 1.7 0 1-.8 1.6-2 1.6-.9 0-1.6-.3-2.1-1" />
+      </svg>
+    );
+  }
+
+  if (key() === "svelte") {
+    return (
+      <svg viewBox="0 0 24 24" class={props.class} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16.6 5.2a3.8 3.8 0 0 0-5.2-1.1L7.3 6.7a3.6 3.6 0 0 0-1.5 4.2c.2.6.6 1.1 1.1 1.5-.4.6-.5 1.4-.3 2.2a3.6 3.6 0 0 0 5 2.4l4.2-2.6a3.6 3.6 0 0 0 1.4-4.2c-.2-.6-.6-1.1-1.1-1.5.4-.6.6-1.4.3-2.2a3.4 3.4 0 0 0-.8-1.3Z" />
+        <path d="M10.2 10.6l3.8-2.3M13.8 13.4l-3.8 2.3" />
+      </svg>
+    );
+  }
+
+  if (key() === "rust") {
+    return (
+      <svg viewBox="0 0 24 24" class={props.class} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="7" />
+        <path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7" />
+        <path d="M9.5 15.5v-7h3.2a2 2 0 0 1 0 4H9.5m3 0 2.2 3" />
+      </svg>
+    );
+  }
+
+  if (key() === "linux") {
+    return (
+      <svg viewBox="0 0 24 24" class={props.class} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 9.5V7a3 3 0 0 1 6 0v2.5c1.6 1.5 2.5 3.6 2.5 5.8 0 1.6-.8 2.7-2 3.2H8.5c-1.2-.5-2-1.6-2-3.2 0-2.2.9-4.3 2.5-5.8Z" />
+        <path d="M10.5 18.5 8 21M13.5 18.5 16 21M10.8 8.6l1.2.9 1.2-.9" />
+        <circle cx="10.5" cy="6.8" r="0.6" fill="currentColor" stroke="none" />
+        <circle cx="13.5" cy="6.8" r="0.6" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+
   // npm / default package
   return (
     <svg viewBox="0 0 24 24" class={props.class} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

@@ -14,14 +14,14 @@ export interface PatchRoute {
  * and skillsSection.skills capability indices.
  */
 export const PATCH_ROUTES: Record<number, PatchRoute> = {
-  0: { techIndices: [0, 1, 2], capabilityIndices: [0, 2], busFreqOffset: 110, voltage: "+4.8V" }, // python
-  1: { techIndices: [0, 2, 5], capabilityIndices: [0, 1], busFreqOffset: 220, voltage: "+5.0V" }, // Arduino
-  2: { techIndices: [3], capabilityIndices: [1, 2], busFreqOffset: 165, voltage: "+3.3V" },       // html
-  3: { techIndices: [3, 4], capabilityIndices: [0, 2], busFreqOffset: 195, voltage: "+3.6V" },    // css
-  4: { techIndices: [0, 3], capabilityIndices: [1, 2], busFreqOffset: 275, voltage: "+4.5V" },    // JavaScript
-  5: { techIndices: [3], capabilityIndices: [2], busFreqOffset: 310, voltage: "+4.2V" },          // reactjs
-  6: { techIndices: [1, 3], capabilityIndices: [0, 1], busFreqOffset: 340, voltage: "+4.9V" },    // nodejs
-  7: { techIndices: [2, 3], capabilityIndices: [1, 2], busFreqOffset: 380, voltage: "+3.9V" }     // npm
+  0: { techIndices: [0], capabilityIndices: [0], busFreqOffset: 165, voltage: "+4.6V" },          // TypeScript
+  1: { techIndices: [0, 3], capabilityIndices: [0, 2], busFreqOffset: 240, voltage: "+4.9V" },    // Svelte
+  2: { techIndices: [0, 1], capabilityIndices: [0, 1], busFreqOffset: 310, voltage: "+4.2V" },    // reactjs
+  3: { techIndices: [0, 3], capabilityIndices: [0, 2], busFreqOffset: 340, voltage: "+4.8V" },    // nodejs
+  4: { techIndices: [1, 3, 5], capabilityIndices: [1], busFreqOffset: 275, voltage: "+5.0V" },    // Rust
+  5: { techIndices: [2, 3, 5], capabilityIndices: [1, 2], busFreqOffset: 195, voltage: "+4.5V" }, // python
+  6: { techIndices: [3, 4], capabilityIndices: [0, 2], busFreqOffset: 110, voltage: "+4.7V" },    // Linux
+  7: { techIndices: [4, 5], capabilityIndices: [2], busFreqOffset: 220, voltage: "+5.0V" }        // Arduino
 };
 
 export interface TimelineMilestone {

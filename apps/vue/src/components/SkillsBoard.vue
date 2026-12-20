@@ -14,13 +14,17 @@ const badgeSteps = reactive<Record<string, number>>({});
 const selectedSkill = ref<string>(props.skillsSection.softwareSkills[0]?.skillName ?? "");
 
 const skillNotes: Record<string, string> = {
-  python: "Scripting automation, AI image pipelines & hardware telemetry helpers.",
-  arduino: "Custom DIY numpads (WiFiDuck-inspired), SBC mods & sensor circuits.",
+  typescript: "Type-safe full-stack apps, API proxies & multi-framework shared schemas.",
+  svelte: "Production SvelteKit PWAs (AiKart, SGTG, Watchlist) on Cloudflare Pages & Linux.",
+  reactjs: "Component UIs including the Kartix Tauri video converter & orbital dashboards.",
+  nodejs: "Server adapters, local build pipelines, API relays & automation tooling.",
+  rust: "Tauri desktop video converter (Kartix), Win32 taskbar monitor (RustBar) & static musl CLIs.",
+  python: "InsightFace + Ollama photo sorting pipelines, FFmpeg scripts & SBC telemetry.",
+  linux: "Orange Pi Zero 2W homelab, systemd services, Samba storage & Cloudflare Tunnels.",
+  arduino: "Custom WiFi Macro Keypad (WiFiDuck-inspired), ESP32-S3 HID & sensor circuits.",
   html: "Semantic markup foundations for web tools & zine layouts.",
   css: "Bold grid systems, Neo-Brutalist cards & responsive styling.",
   javascript: "Interactive browser experiments, DOM tooling & client logic.",
-  reactjs: "Component UIs and modular web application architecture.",
-  nodejs: "Local dev servers, CLI scripts & build pipeline glue.",
   npm: "Package orchestration, workspace tooling & dependency management."
 };
 

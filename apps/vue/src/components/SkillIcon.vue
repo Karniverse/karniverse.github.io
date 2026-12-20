@@ -70,6 +70,35 @@ const key = computed(() => props.skillName.toLowerCase());
       <path d="M9 22v-8h5v8M17 26V14h5v8h-5M25 22v-8h4v8" stroke="#FFF" stroke-width="2.4" stroke-linecap="square" />
     </g>
 
+    <!-- TypeScript -->
+    <g v-else-if="key.includes('typescript') || key === 'ts'" stroke="#000" stroke-width="2.5">
+      <rect x="5" y="5" width="26" height="26" fill="#2E5BFF" />
+      <path d="M9.5 17.5h7M13 17.5v9.5" stroke="#FFF" stroke-linecap="round" />
+      <path d="M25.5 18.8c-.6-.8-1.6-1.3-2.8-1.3-1.7 0-2.8.9-2.8 2.2 0 1.4 1.1 2 2.8 2.5 1.7.5 2.8 1.1 2.8 2.6 0 1.5-1.3 2.5-3.1 2.5-1.4 0-2.5-.5-3.2-1.4" stroke="#FFE600" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Svelte -->
+    <g v-else-if="key.includes('svelte')" stroke="#000" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M24.8 7.8a5.6 5.6 0 0 0-7.7-1.6l-6 3.8a5.3 5.3 0 0 0-2.2 6.2c.3.9.9 1.6 1.6 2.2-.6.9-.8 2.1-.4 3.2a5.3 5.3 0 0 0 7.4 3.6l6.2-3.9a5.3 5.3 0 0 0 2.1-6.2c-.3-.9-.9-1.6-1.6-2.2.6-.9.9-2.1.5-3.3a5 5 0 0 0-.9-1.8Z" fill="#FF2A85" />
+      <path d="M15.2 15.8l5.6-3.4M20.8 20.2l-5.6 3.4" stroke="#FFF" stroke-linecap="round" />
+    </g>
+
+    <!-- Rust -->
+    <g v-else-if="key.includes('rust')" stroke="#000" stroke-width="2.4" stroke-linejoin="round">
+      <circle cx="18" cy="18" r="10.5" fill="#FFE600" />
+      <path d="M18 3.5v3.6M18 28.9v3.6M3.5 18h3.6M28.9 18h3.6M7.7 7.7l2.5 2.5M25.8 25.8l2.5 2.5M28.3 7.7l-2.5 2.5M10.2 25.8l-2.5 2.5" stroke-linecap="square" />
+      <path d="M14 23.5v-11h4.8a3.1 3.1 0 0 1 0 6.2H14m4.4 0 3.3 4.8" stroke-linecap="round" />
+    </g>
+
+    <!-- Linux -->
+    <g v-else-if="key.includes('linux')" stroke="#000" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M13.5 14V10.5a4.5 4.5 0 0 1 9 0V14c2.4 2.2 3.8 5.4 3.8 8.7 0 2.4-1.2 4-3 4.8H12.7c-1.8-.8-3-2.4-3-4.8 0-3.3 1.4-6.5 3.8-8.7Z" fill="#8EFF9A" />
+      <path d="M15.5 27.5 12 31.5M20.5 27.5 24 31.5" stroke-linecap="round" />
+      <path d="M16 12.8l2 1.4 2-1.4" stroke="#FF2A85" stroke-linecap="round" />
+      <circle cx="15.8" cy="10" r="1.1" fill="#000" stroke="none" />
+      <circle cx="20.2" cy="10" r="1.1" fill="#000" stroke="none" />
+    </g>
+
     <!-- Fallback Bolt -->
     <g v-else stroke="#000" stroke-width="2.5" stroke-linejoin="round">
       <polygon points="20,4 8,20 17,20 15,32 28,16 19,16" fill="#FFE600" />
