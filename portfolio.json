@@ -1,8 +1,8 @@
 {
   "greeting": {
     "username": "Karmukil",
-    "title": "Hi all, I'm Kar",
-    "subTitle": "A creative thinker🤔, tech enthusiast🖥️, and innovation-driven problem solver💡. With a passion for exploring the boundaries of technology and engineering🚀, I thrive on finding unique solutions to complex challenges. My journey has been anything but conventional✌️, and it’s this unconventional path that fuels my out-of-the-box thinking and versatile skill set.👨‍🔬",
+    "title": "Hi, I'm Karmukil",
+    "subTitle": "Full-stack web and systems developer building fast web apps (SvelteKit, React, TypeScript), native Rust desktop utilities, and custom Linux/embedded hardware solutions. With a Mechanical Engineering background and a hands-on maker mindset, I bridge software, AI workflows, and real-world hardware from prototype to production.",
     "resumeLink": "",
     "displayGreeting": true
   },
@@ -20,32 +20,20 @@
   },
   "skillsSection": {
     "title": "What I do",
-    "subTitle": "CRAZY TECH ADMIRER WHO WORKS ON DESIGNS AND DEVELOPS INTUITIVE PROJECTS",
+    "subTitle": "FULL-STACK WEB, RUST SYSTEMS & EMBEDDED HARDWARE ENGINEER",
     "skills": [
-      "⚡ Installed and setup SBC with custom made case and stats display",
-      "⚡ Designed and made custom DIY numpad inspired by WIFIDuck Project",
-      "⚡ Test and assure quality of many AI Tech, video games, computer Hardwares"
+      "⚡ Architect full-stack web applications and PWAs with SvelteKit, React, TypeScript, Node.js, and PocketBase — deployed on Cloudflare Pages and self-hosted Linux servers.",
+      "⚡ Build native Rust desktop & CLI tools (Tauri, Win32/Direct2D, static musl binaries) and Python AI/CV automation pipelines (InsightFace, Ollama, FFmpeg).",
+      "⚡ Engineer self-hosted Linux SBC infrastructure (Orange Pi, systemd, Samba, Cloudflare Tunnels, OLED telemetry) and custom HID hardware (WiFi Macro Keypad, ESP32/Arduino)."
     ],
     "softwareSkills": [
       {
-        "skillName": "python",
-        "fontAwesomeClassname": "fab fa-python"
+        "skillName": "TypeScript",
+        "fontAwesomeClassname": "fas fa-code"
       },
       {
-        "skillName": "Arduino",
-        "fontAwesomeClassname": "fas fa-microchip"
-      },
-      {
-        "skillName": "html",
-        "fontAwesomeClassname": "fab fa-html5"
-      },
-      {
-        "skillName": "css",
-        "fontAwesomeClassname": "fab fa-css3-alt"
-      },
-      {
-        "skillName": "JavaScript",
-        "fontAwesomeClassname": "fab fa-js"
+        "skillName": "Svelte",
+        "fontAwesomeClassname": "fas fa-bolt"
       },
       {
         "skillName": "reactjs",
@@ -56,8 +44,20 @@
         "fontAwesomeClassname": "fab fa-node"
       },
       {
-        "skillName": "npm",
-        "fontAwesomeClassname": "fab fa-npm"
+        "skillName": "Rust",
+        "fontAwesomeClassname": "fab fa-rust"
+      },
+      {
+        "skillName": "python",
+        "fontAwesomeClassname": "fab fa-python"
+      },
+      {
+        "skillName": "Linux",
+        "fontAwesomeClassname": "fab fa-linux"
+      },
+      {
+        "skillName": "Arduino",
+        "fontAwesomeClassname": "fas fa-microchip"
       }
     ],
     "display": true
@@ -82,28 +82,28 @@
     "viewSkillBars": true,
     "experience": [
       {
-        "Stack": "IOT, Arduino, AI-Thinker, Circuit design",
-        "progressPercentage": "93%"
+        "Stack": "Full-Stack Web (SvelteKit, React, TypeScript, Node.js)",
+        "progressPercentage": "90%"
       },
       {
-        "Stack": "Hardware & Networking, VMware & Virtualisation",
-        "progressPercentage": "94%"
+        "Stack": "Rust Systems, Tauri Desktop & Static CLI Tooling",
+        "progressPercentage": "85%"
       },
       {
-        "Stack": "PC Building & Consulting, Error diagnosis and solution",
-        "progressPercentage": "95%"
+        "Stack": "Python Automation, AI/CV & Media Pipelines (Ollama, FFmpeg)",
+        "progressPercentage": "88%"
       },
       {
-        "Stack": "HTML, CSS, Javascript",
-        "progressPercentage": "65%"
+        "Stack": "Linux Servers, Networking & Self-Hosted Infrastructure",
+        "progressPercentage": "92%"
       },
       {
-        "Stack": "Photography, Photo & AV Editing",
-        "progressPercentage": "60%"
+        "Stack": "IoT, ESP32/Arduino & Custom Hardware Prototyping",
+        "progressPercentage": "90%"
       },
       {
-        "Stack": "Driving, Machine Assembly, Service and Maintenance",
-        "progressPercentage": "95%"
+        "Stack": "PC Architecture, Hardware Diagnostics & QA Testing",
+        "progressPercentage": "92%"
       }
     ],
     "displayCodersrank": false
@@ -187,13 +187,13 @@
     "display": false
   },
   "contactInfo": {
-    "title": "Contact Me ☎️",
-    "subtitle": "Discuss a project or just want to say hi? My Inbox is open for all.",
+    "title": "Get in Touch",
+    "subtitle": "Have a full-stack web project, custom Rust/Python tool, or hardware-software build in mind? My inbox is open.",
     "email_address": "a.karmukilan@gmail.com"
   },
   "twitterDetails": {
     "userName": "KarMukil_Alagar",
     "display": false
   },
-  "isHireable": false
+  "isHireable": true
 }
