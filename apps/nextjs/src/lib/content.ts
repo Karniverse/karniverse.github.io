@@ -39,11 +39,16 @@ export function classifyProficiency(
     lower.includes("iot") ||
     lower.includes("arduino") ||
     lower.includes("circuit") ||
-    lower.includes("machine")
+    lower.includes("machine") ||
+    lower.includes("hardware")
   ) {
     category = "HARDWARE";
     categoryLabel = "HARDWARE & MECH";
   } else if (
+    lower.includes("full-stack") ||
+    lower.includes("svelte") ||
+    lower.includes("react") ||
+    lower.includes("typescript") ||
     lower.includes("html") ||
     lower.includes("css") ||
     lower.includes("javascript") ||
@@ -51,7 +56,7 @@ export function classifyProficiency(
     lower.includes("av editing")
   ) {
     category = "WEB_MEDIA";
-    categoryLabel = "WEB & MEDIA";
+    categoryLabel = "WEB & APPS";
   }
 
   return {
@@ -69,43 +74,63 @@ export interface SkillSpecMeta {
 }
 
 const SKILL_SPEC_MAP: Record<string, SkillSpecMeta> = {
+  typescript: {
+    code: "FE-01",
+    discipline: "Type-Safe Full-Stack",
+    usage: "End-to-end typed web applications, API proxies, and monorepo tooling.",
+  },
+  svelte: {
+    code: "FE-02",
+    discipline: "Full-Stack Web Apps",
+    usage: "Production SvelteKit sites & PWAs deployed on Cloudflare Pages and Node.",
+  },
+  reactjs: {
+    code: "UI-03",
+    discipline: "Component Architecture",
+    usage: "Desktop UIs (Kartix Tauri frontend) and modular web dashboards.",
+  },
+  nodejs: {
+    code: "RT-04",
+    discipline: "Backend & Runtime",
+    usage: "Server-side adapters, API relays, build pipelines, and automation tools.",
+  },
+  rust: {
+    code: "SY-05",
+    discipline: "Native & CLI Systems",
+    usage: "Tauri video converters (Kartix), Win32/Direct2D monitors (RustBar), static musl CLIs.",
+  },
   python: {
-    code: "SW-01",
-    discipline: "Automation & Scripting",
-    usage: "SBC telemetry tooling, hardware utilities, and workflow automation.",
+    code: "AI-06",
+    discipline: "AI/CV & Automation",
+    usage: "InsightFace + Ollama vision sorting pipelines, FFmpeg tooling, and SBC daemons.",
+  },
+  linux: {
+    code: "OP-07",
+    discipline: "Servers & Homelab",
+    usage: "Orange Pi SBC infra, systemd services, Samba storage, and Cloudflare Tunnels.",
   },
   arduino: {
-    code: "HW-02",
+    code: "HW-08",
     discipline: "Embedded Firmware",
-    usage: "Custom DIY numpad (WIFIDuck-inspired), microcontrollers & circuit prototyping.",
+    usage: "Custom WiFi Macro Keypad (WIFIDuck-inspired), ESP32/HID & hardware prototyping.",
   },
   html: {
-    code: "FE-03",
+    code: "FE-09",
     discipline: "Semantic Markup",
     usage: "Accessible document structures and clean static web interfaces.",
   },
   css: {
-    code: "FE-04",
+    code: "FE-10",
     discipline: "Editorial Layout",
     usage: "Responsive grid architecture, typography systems & visual craft.",
   },
   javascript: {
-    code: "FE-05",
+    code: "FE-11",
     discipline: "Interactive Logic",
     usage: "Client-side diagnostics, DOM interactivity, and browser tooling.",
   },
-  reactjs: {
-    code: "UI-06",
-    discipline: "Component Architecture",
-    usage: "Modular UI systems and state-driven interactive dashboards.",
-  },
-  nodejs: {
-    code: "RT-07",
-    discipline: "Runtime & Tooling",
-    usage: "Build pipelines, local automation scripts, and server utilities.",
-  },
   npm: {
-    code: "PK-08",
+    code: "PK-12",
     discipline: "Package Ecosystem",
     usage: "Dependency orchestration and modular JavaScript workspaces.",
   },
