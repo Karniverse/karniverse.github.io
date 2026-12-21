@@ -5,6 +5,7 @@ import HeroSticker from "./components/HeroSticker.vue";
 import SkillsBoard from "./components/SkillsBoard.vue";
 import TechStackArcade from "./components/TechStackArcade.vue";
 import WorkTradingCards from "./components/WorkTradingCards.vue";
+import ProjectsArcade from "./components/ProjectsArcade.vue";
 import EducationStamp from "./components/EducationStamp.vue";
 import DispatchFooter from "./components/DispatchFooter.vue";
 </script>
@@ -43,6 +44,13 @@ import DispatchFooter from "./components/DispatchFooter.vue";
             Cards
           </a>
           <a
+            v-if="portfolioData.bigProjects.display && portfolioData.bigProjects.projects.length > 0"
+            href="#projects"
+            class="zine-nav__link"
+          >
+            Projects
+          </a>
+          <a
             v-if="portfolioData.educationInfo.display"
             href="#education"
             class="zine-nav__link"
@@ -67,6 +75,8 @@ import DispatchFooter from "./components/DispatchFooter.vue";
       <TechStackArcade :tech-stack="portfolioData.techStack" />
 
       <WorkTradingCards :work-experiences="portfolioData.workExperiences" />
+
+      <ProjectsArcade :big-projects="portfolioData.bigProjects" />
 
       <EducationStamp :education-info="portfolioData.educationInfo" />
     </main>

@@ -10,8 +10,9 @@
     { href: "#profile", code: "01", label: "Profile" },
     { href: "#loadout", code: "02", label: "Loadout" },
     { href: "#missions", code: "03", label: "Missions" },
-    { href: "#shell", code: "04", label: "Shell" },
-    { href: "#comms", code: "05", label: "Comms" }
+    { href: "#projects", code: "04", label: "Projects" },
+    { href: "#shell", code: "05", label: "Shell" },
+    { href: "#comms", code: "06", label: "Comms" }
   ];
 </script>
 

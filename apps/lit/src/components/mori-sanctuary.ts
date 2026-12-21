@@ -2,13 +2,14 @@ import { LitElement, html } from "lit";
 import { state } from "lit/decorators.js";
 import { normalizeBase, portfolioData, resolveSharedAsset } from "@chameleon/content";
 
-type SpreadId = "clearing" | "workshop" | "trail" | "owlpost";
+type SpreadId = "clearing" | "workshop" | "trail" | "projects" | "owlpost";
 
 const SPREADS: Array<{ id: SpreadId; label: string }> = [
   { id: "clearing", label: "I. Profile" },
   { id: "workshop", label: "II. Workshop" },
   { id: "trail", label: "III. Trail Map" },
-  { id: "owlpost", label: "IV. Owl Post" }
+  { id: "projects", label: "IV. Builds" },
+  { id: "owlpost", label: "V. Owl Post" }
 ];
 
 export class MoriSanctuary extends LitElement {
@@ -375,13 +376,74 @@ export class MoriSanctuary extends LitElement {
     `;
   }
 
+  private renderProjectsSpread() {
+    const bp = portfolioData.bigProjects;
+    if (!bp.display || bp.projects.length === 0) return html``;
+    return html`
+      <section class="popup-spread" aria-label="Chapter IV: Crafted Woodland Builds">
+        <div class="spread-head">
+          <div>
+            <span class="storybook-kicker">CHAPTER IV // CRAFTED ARTIFACTS &amp; REPOSITORIES</span>
+            <h2 class="storybook-title" style="font-size:clamp(1.6rem,3vw,2.2rem);">${bp.title}</h2>
+          </div>
+          <span style="font-size:0.84rem;font-weight:700;color:var(--ink-muted);">${bp.subtitle}</span>
+        </div>
+
+        <div class="projects-popup-grid">
+          ${bp.projects.map(
+            (proj, idx) => html`
+              <article class="exp-popup-card">
+                <div class="exp-top">
+                  <div class="crest-box">
+                    <img
+                      src=${resolveSharedAsset(proj.image, this.buildBase)}
+                      alt=${`${proj.projectName} emblem`}
+                      width="46"
+                      height="46"
+                    />
+                  </div>
+                  <div>
+                    <span style="font-family:var(--font-mono);font-size:0.74rem;color:#2D6A4F;">
+                      ARTIFACT • 0${idx + 1}
+                    </span>
+                    <h3 style="margin:2px 0 0;font-family:var(--font-serif);font-size:1.2rem;">${proj.projectName}</h3>
+                  </div>
+                </div>
+                <p style="margin:0;color:var(--ink-moss);flex:1 1 auto;">${proj.projectDesc}</p>
+                ${proj.footerLink && proj.footerLink.length > 0
+                  ? html`
+                      <div class="storybook-btns" style="padding-top:8px;border-top:1px solid rgba(43,76,56,0.18);">
+                        ${proj.footerLink.map(
+                          (link) => html`
+                            <a
+                              href=${link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="sb-btn"
+                              style="min-height:34px;padding:6px 12px;font-size:0.78rem;"
+                            >
+                              ${link.name} ↗
+                            </a>
+                          `
+                        )}
+                      </div>
+                    `
+                  : ""}
+              </article>
+            `
+          )}
+        </div>
+      </section>
+    `;
+  }
+
   private renderOwlPostSpread() {
     const d = portfolioData;
     return html`
-      <section class="popup-spread" aria-label="Chapter IV: Owl Post & Paper Lanterns">
+      <section class="popup-spread" aria-label="Chapter V: Owl Post & Paper Lanterns">
         <div class="spread-head">
           <div>
-            <span class="storybook-kicker">CHAPTER IV // FOREST POST &amp; PAPER LANTERNS</span>
+            <span class="storybook-kicker">CHAPTER V // FOREST POST &amp; PAPER LANTERNS</span>
             <h2 class="storybook-title" style="font-size:clamp(1.6rem,3vw,2.2rem);">${d.contactInfo.title}</h2>
           </div>
           <span style="font-size:0.86rem;font-weight:700;color:var(--ink-muted);">${d.contactInfo.subtitle}</span>
@@ -496,6 +558,7 @@ export class MoriSanctuary extends LitElement {
         ${this.overviewAll || this.activeSpread === "clearing" ? this.renderClearingSpread() : ""}
         ${this.overviewAll || this.activeSpread === "workshop" ? this.renderWorkshopSpread() : ""}
         ${this.overviewAll || this.activeSpread === "trail" ? this.renderTrailSpread() : ""}
+        ${this.overviewAll || this.activeSpread === "projects" ? this.renderProjectsSpread() : ""}
         ${this.overviewAll || this.activeSpread === "owlpost" ? this.renderOwlPostSpread() : ""}
       </main>
     `;

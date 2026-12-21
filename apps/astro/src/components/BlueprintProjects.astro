@@ -1,0 +1,202 @@
+---
+import type { BigProjectsSection } from "@chameleon/content";
+import { resolveSharedAsset } from "@chameleon/content";
+
+interface Props {
+  bigProjects: BigProjectsSection;
+  buildBase: string;
+}
+
+const { bigProjects, buildBase } = Astro.props;
+---
+
+<section id="blueprint-projects" class="section-shell" aria-labelledby="projects-heading">
+  <div class="section-header-bar">
+    <div>
+      <span class="section-code">SEC 05 // SHIPPED ASSEMBLIES</span>
+      <h2 id="projects-heading" class="section-heading">{bigProjects.title}</h2>
+    </div>
+    <span class="section-spec-note">{bigProjects.projects.length} VERIFIED REPOSITORIES</span>
+  </div>
+
+  <div class="bp-projects-grid">
+    {
+      bigProjects.projects.map((proj, idx) => {
+        const serial = `DWG-P${String(idx + 1).padStart(2, "0")}`;
+        const imgUrl = resolveSharedAsset(proj.image, buildBase);
+        return (
+          <article class="bp-project-card crop-box">
+            <div class="bp-project-head">
+              <span class="bp-project-serial">{serial}</span>
+              <span class="bp-project-status">RELEASE</span>
+            </div>
+
+            <div class="bp-project-identity">
+              <div class="bp-project-well">
+                <img
+                  src={imgUrl}
+                  data-shared-asset={proj.image}
+                  alt={`${proj.projectName} emblem`}
+                  width="54"
+                  height="54"
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="bp-project-name">{proj.projectName}</h3>
+            </div>
+
+            <p class="bp-project-desc">{proj.projectDesc}</p>
+
+            {proj.footerLink && proj.footerLink.length > 0 && (
+              <div class="bp-project-links">
+                {proj.footerLink.map((link) => (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bp-project-link"
+                  >
+                    <span>{link.name}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .bp-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .bp-project-card {
+    background: var(--vellum-bg);
+    color: var(--ink-on-vellum);
+    border: 1.5px solid var(--ink-on-vellum);
+    outline: 1px solid var(--cyan-line);
+    outline-offset: 3px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+
+  .bp-project-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .bp-project-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--ink-muted-vellum);
+  }
+
+  .bp-project-serial {
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 2px 7px;
+    background: var(--brass);
+    color: var(--brass-ink);
+  }
+
+  .bp-project-status {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted-vellum);
+  }
+
+  .bp-project-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bp-project-well {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    border: 1.5px solid var(--ink-on-vellum);
+    background: #ffffff;
+    padding: 4px;
+    display: grid;
+    place-items: center;
+  }
+
+  .bp-project-well img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .bp-project-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.04rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink-on-vellum);
+  }
+
+  .bp-project-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: var(--ink-on-vellum);
+    flex: 1 1 auto;
+  }
+
+  .bp-project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ink-muted-vellum);
+  }
+
+  .bp-project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--ink-on-vellum);
+    background: rgba(11, 37, 69, 0.06);
+    color: var(--ink-on-vellum);
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .bp-project-link:hover {
+    background: var(--brass);
+    color: var(--brass-ink);
+  }
+
+  @media (max-width: 1020px) {
+    .bp-projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .bp-projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

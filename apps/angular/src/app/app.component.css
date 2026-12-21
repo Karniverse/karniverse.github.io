@@ -649,13 +649,40 @@
   text-overflow: ellipsis;
 }
 
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.project-washi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-washi-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--card-border);
+}
+
+.project-washi-btn {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  min-height: 32px;
+}
+
 @media (max-width: 1020px) {
   .hero-chapter,
   .craft-grid,
   .letters-grid {
     grid-template-columns: 1fr;
   }
-  .journal-grid {
+  .journal-grid,
+  .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -665,7 +692,8 @@
     padding: 24px 14px 104px;
     gap: 42px;
   }
-  .journal-grid {
+  .journal-grid,
+  .projects-grid {
     grid-template-columns: 1fr;
   }
   .edu-card {

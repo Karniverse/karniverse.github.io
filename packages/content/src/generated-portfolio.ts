@@ -172,10 +172,81 @@ export const portfolioData: PortfolioData = {
     "display": false
   },
   "bigProjects": {
-    "title": "Big Projects",
-    "subtitle": "SOME STARTUPS AND COMPANIES THAT I HELPED TO CREATE THEIR TECH",
-    "projects": [],
-    "display": false
+    "title": "Featured Projects",
+    "subtitle": "OPEN-SOURCE SYSTEMS, FULL-STACK WEB APPS & DESKTOP TOOLS BUILT FROM PROTOTYPE TO PRODUCTION",
+    "projects": [
+      {
+        "image": "proj-ferrohelm.svg",
+        "projectName": "FerroHelm",
+        "projectDesc": "Ultra-lightweight, cross-platform modular server dashboard built in Rust with a Svelte 5 UI for low-RAM homelabs, aarch64 SBCs, VPS nodes, and Windows servers.",
+        "footerLink": [
+          {
+            "name": "GitHub Repo",
+            "url": "https://github.com/Karniverse/ferrohelm"
+          }
+        ]
+      },
+      {
+        "image": "proj-aikart.svg",
+        "projectName": "AiKart",
+        "projectDesc": "Production SvelteKit 5 digital art gallery & PWA deployed on Cloudflare Pages, featuring interactive Canvas/SVG kinetic headers and a self-hosted Orange Pi 3-tier WebP/EXIF pipeline.",
+        "footerLink": [
+          {
+            "name": "Live Site",
+            "url": "https://aikart.karmukil.in"
+          },
+          {
+            "name": "GitHub Repo",
+            "url": "https://github.com/Karniverse/AiKart"
+          }
+        ]
+      },
+      {
+        "image": "proj-kartix.svg",
+        "projectName": "Kartix Convert",
+        "projectDesc": "Desktop media converter powered by Rust, Tauri v2, React/TypeScript, and native FFmpeg bindings with customizable multi-channel audio routing and hardware acceleration.",
+        "footerLink": [
+          {
+            "name": "GitHub Repo",
+            "url": "https://github.com/Karniverse/Kartix"
+          }
+        ]
+      },
+      {
+        "image": "proj-chameleon.svg",
+        "projectName": "Project Chameleon",
+        "projectDesc": "Multi-framework static portfolio monorepo running 8 standalone builds (SvelteKit, Next.js, React, Vue 3, Astro, SolidJS, Angular 19, Lit) from one unified schema and Shadow-DOM switcher.",
+        "footerLink": [
+          {
+            "name": "GitHub Repo",
+            "url": "https://github.com/Karniverse/karniverse.github.io"
+          }
+        ]
+      },
+      {
+        "image": "proj-track123.svg",
+        "projectName": "Track123 Courier Tracker",
+        "projectDesc": "SvelteKit web application integrating the Track123 API for real-time shipment tracking across 1,700+ couriers with a dark glassmorphism UI and chronological transit timeline.",
+        "footerLink": [
+          {
+            "name": "GitHub Repo",
+            "url": "https://github.com/Karniverse/Track123-Courier-Tracker"
+          }
+        ]
+      },
+      {
+        "image": "proj-face-sorter.svg",
+        "projectName": "Face Photo Organiser",
+        "projectDesc": "Python deep-learning face recognition sorter that detects faces across photo/video libraries, matches known identities, and organizes files into person-named folders.",
+        "footerLink": [
+          {
+            "name": "GitHub Repo",
+            "url": "https://github.com/Karniverse/Face-Photo-Organiser"
+          }
+        ]
+      }
+    ],
+    "display": true
   },
   "achievementSection": {
     "title": "Achievements And Certifications 🏆 ",

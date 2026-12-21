@@ -6,6 +6,7 @@ import { EducationTile } from "./components/EducationTile";
 import { SkillConstellationTile } from "./components/SkillConstellationTile";
 import { TelemetryEqualizerTile } from "./components/TelemetryEqualizerTile";
 import { CareerGrid } from "./components/CareerGrid";
+import { ProjectsGrid } from "./components/ProjectsGrid";
 import { CommsDockTile } from "./components/CommsDockTile";
 import { CheckIcon } from "./components/Icons";
 
@@ -18,6 +19,7 @@ export function App() {
     skillsSection,
     techStack,
     workExperiences,
+    bigProjects,
     socialList,
     socialMediaLinks,
     contactInfo,
@@ -137,6 +139,11 @@ export function App() {
                 Missions
               </a>
             )}
+            {bigProjects.display && bigProjects.projects.length > 0 && (
+              <a href="#projects" className="hud-nav-link">
+                Projects
+              </a>
+            )}
             <a href="#comms" className="hud-nav-link">
               Comms
             </a>
@@ -176,6 +183,10 @@ export function App() {
 
           {workExperiences.display && workExperiences.experience.length > 0 && (
             <CareerGrid workExperiences={workExperiences} buildBase={BUILD_BASE} />
+          )}
+
+          {bigProjects.display && bigProjects.projects.length > 0 && (
+            <ProjectsGrid bigProjects={bigProjects} buildBase={BUILD_BASE} />
           )}
 
           <CommsDockTile

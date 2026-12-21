@@ -15,6 +15,7 @@
     techStack,
     workExperiences,
     educationInfo,
+    bigProjects,
     socialMediaLinks,
     socialList,
     contactInfo,
@@ -339,11 +340,63 @@
     </section>
   {/if}
 
-  <!-- 04. INTERACTIVE NETRUNNER TERMINAL -->
+  <!-- 04. FEATURED PROJECTS -->
+  {#if bigProjects.display && bigProjects.projects.length > 0}
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">04 // SHIPPED BUILDS &amp; REPOSITORIES</span>
+          <h2 id="projects-heading" class="sec-title">{bigProjects.title}</h2>
+        </div>
+        <p class="sec-sub">{bigProjects.subtitle}</p>
+      </div>
+
+      <div class="projects-grid">
+        {#each bigProjects.projects as proj, idx (proj.projectName)}
+          <article class="cyber-panel project-card">
+            <div class="mission-head">
+              <div class="logo-plate">
+                <img
+                  src={resolveSharedAsset(proj.image, buildBase)}
+                  alt={`${proj.projectName} emblem`}
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                />
+              </div>
+              <div class="mission-meta">
+                <span class="date-badge">BUILD // 0{idx + 1}</span>
+                <h3 class="mission-role">{proj.projectName}</h3>
+              </div>
+            </div>
+
+            <p class="mission-desc project-desc">{proj.projectDesc}</p>
+
+            {#if proj.footerLink && proj.footerLink.length > 0}
+              <div class="project-links">
+                {#each proj.footerLink as link (link.url)}
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-cyber project-link-btn"
+                  >
+                    {link.name} ↗
+                  </a>
+                {/each}
+              </div>
+            {/if}
+          </article>
+        {/each}
+      </div>
+    </section>
+  {/if}
+
+  <!-- 05. INTERACTIVE NETRUNNER TERMINAL -->
   <section id="shell" aria-labelledby="shell-heading">
     <div class="sec-head">
       <div>
-        <span class="sec-kicker">04 // COMMAND DECK</span>
+        <span class="sec-kicker">05 // COMMAND DECK</span>
         <h2 id="shell-heading" class="sec-title">Nightrunner Shell</h2>
       </div>
       <p class="sec-sub">LIVE SVELTE 5 STATEFUL CLI MODULE</p>
@@ -352,11 +405,11 @@
     <TerminalDeck {scanlines} onToggleFx={toggleFx} />
   </section>
 
-  <!-- 05. ENCRYPTED COMMS & SOCIAL MATRIX -->
+  <!-- 06. ENCRYPTED COMMS & SOCIAL MATRIX -->
   <section id="comms" aria-labelledby="comms-heading">
     <div class="sec-head">
       <div>
-        <span class="sec-kicker">05 // DIRECT UPLINK</span>
+        <span class="sec-kicker">06 // DIRECT UPLINK</span>
         <h2 id="comms-heading" class="sec-title">{contactInfo.title}</h2>
       </div>
       <p class="sec-sub">{contactInfo.subtitle}</p>
@@ -845,6 +898,37 @@
     gap: 10px;
   }
 
+  /* Featured Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .project-desc {
+    flex: 1 1 auto;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+  }
+
+  .project-link-btn {
+    padding: 7px 12px;
+    font-size: 0.74rem;
+    min-height: 34px;
+  }
+
   /* Comms */
   .comms-grid {
     display: grid;
@@ -937,13 +1021,15 @@
     .comms-grid {
       grid-template-columns: 1fr;
     }
-    .missions-grid {
+    .missions-grid,
+    .projects-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 680px) {
-    .missions-grid {
+    .missions-grid,
+    .projects-grid {
       grid-template-columns: 1fr;
     }
     .edu-card {

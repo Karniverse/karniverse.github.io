@@ -36,18 +36,56 @@ export const App: Component = () => {
                   <span class="screw" aria-hidden="true" />
                   <span>AUX 01 // {bigProjects.title.toUpperCase()}</span>
                 </div>
+                <div class="rack-unit-status">
+                  <span class="patch-summary patch-summary--active">
+                    {bigProjects.projects.length} MODULES ONLINE
+                  </span>
+                </div>
+              </div>
+              <div class="module-intro">
+                <div>
+                  <h2 class="module-title">{bigProjects.title}</h2>
+                  <p class="module-subtitle">{bigProjects.subtitle}</p>
+                </div>
               </div>
               <div class="channels-grid">
                 <For each={bigProjects.projects}>
-                  {(proj) => (
+                  {(proj, idx) => (
                     <article class="channel-card">
-                      <img
-                        src={resolveSharedAsset(proj.image, buildBase)}
-                        alt={proj.projectName}
-                        class="chrono-logo"
-                      />
-                      <h3 class="channel-title">{proj.projectName}</h3>
+                      <div class="channel-card-head">
+                        <div class="channel-logo-sm">
+                          <img
+                            src={resolveSharedAsset(proj.image, buildBase)}
+                            alt={`${proj.projectName} emblem`}
+                            loading="lazy"
+                          />
+                        </div>
+                        <div class="channel-head-meta">
+                          <div class="channel-head-top">
+                            <span class="channel-badge">PRJ-0{idx() + 1}</span>
+                            <span class="channel-date">SHIPPED</span>
+                          </div>
+                          <h3 class="channel-title">{proj.projectName}</h3>
+                        </div>
+                      </div>
                       <p class="channel-desc">{proj.projectDesc}</p>
+                      <Show when={proj.footerLink && proj.footerLink.length > 0}>
+                        <div class="channel-card-foot" style="display:flex;flex-wrap:wrap;gap:8px;">
+                          <For each={proj.footerLink}>
+                            {(link) => (
+                              <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="patch-channel-btn"
+                                style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;"
+                              >
+                                {link.name} ↗
+                              </a>
+                            )}
+                          </For>
+                        </div>
+                      </Show>
                     </article>
                   )}
                 </For>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Kartix Media Converter Emblem">
+  <rect x="4" y="4" width="120" height="120" rx="22" fill="#090d16" stroke="#22d3ee" stroke-width="4" />
+  <rect x="22" y="30" width="84" height="68" rx="10" fill="#111827" stroke="#38bdf8" stroke-width="3" />
+  <polygon points="54,48 54,80 82,64" fill="#22d3ee" />
+  <path d="M30 42h12M30 56h10M30 70h12M30 84h10M86 42h12M88 56h10M86 70h12M88 84h10" stroke="#818cf8" stroke-width="4" stroke-linecap="round" />
+</svg>

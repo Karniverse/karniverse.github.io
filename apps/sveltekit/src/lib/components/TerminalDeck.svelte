@@ -34,7 +34,7 @@
     }
   ]);
 
-  const QUICK_CMDS = ["help", "whoami", "skills", "exp", "edu", "contact", "fx", "clear"];
+  const QUICK_CMDS = ["help", "whoami", "skills", "exp", "projects", "edu", "contact", "fx", "clear"];
 
   function pushLines(entries: Array<{ kind: TermLine["kind"]; text: string }>) {
     lines = [...lines, ...entries.map((e) => ({ id: nextId++, ...e }))];
@@ -57,6 +57,7 @@
           { kind: "out", text: "  whoami   - Identity & profile summary" },
           { kind: "out", text: "  skills   - Toolset & benchmark scores" },
           { kind: "out", text: "  exp      - Career mission logs" },
+          { kind: "out", text: "  projects - Featured builds & repos" },
           { kind: "out", text: "  edu      - Academic credentials" },
           { kind: "out", text: "  contact  - Email & social endpoints" },
           { kind: "out", text: "  fx       - Toggle subtle CRT scanlines" },
@@ -89,6 +90,15 @@
           portfolioData.workExperiences.experience.map((w) => ({
             kind: "out" as const,
             text: `• ${w.role} @ ${w.company} (${w.date})`
+          }))
+        );
+        break;
+
+      case "projects":
+        pushLines(
+          portfolioData.bigProjects.projects.map((p) => ({
+            kind: "out" as const,
+            text: `• ${p.projectName} — ${p.footerLink?.[0]?.url ?? "Featured Build"}`
           }))
         );
         break;

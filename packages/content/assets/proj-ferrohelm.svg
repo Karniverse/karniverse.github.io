@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="FerroHelm Emblem">
+  <rect x="4" y="4" width="120" height="120" rx="22" fill="#0f172a" stroke="#f97316" stroke-width="4" />
+  <circle cx="64" cy="64" r="30" fill="none" stroke="#f97316" stroke-width="6" />
+  <circle cx="64" cy="64" r="10" fill="#fb923c" />
+  <path d="M64 20v16M64 92v16M20 64h16M92 64h16M33 33l11 11M84 84l11 11M95 33L84 44M44 84L33 95" stroke="#fdba74" stroke-width="5" stroke-linecap="round" />
+</svg>

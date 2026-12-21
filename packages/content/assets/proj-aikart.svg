@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="AiKart Gallery Emblem">
+  <rect x="4" y="4" width="120" height="120" rx="22" fill="#1e1b4b" stroke="#a855f7" stroke-width="4" />
+  <rect x="24" y="26" width="80" height="76" rx="10" fill="#0f172a" stroke="#e879f9" stroke-width="3" />
+  <circle cx="48" cy="48" r="9" fill="#facc15" />
+  <path d="M30 92l24-28 18 18 14-14 14 24H30z" fill="#38bdf8" />
+</svg>

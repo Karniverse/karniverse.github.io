@@ -6,6 +6,7 @@ import TitleBlock from "../components/TitleBlock.astro";
 import SchematicSkills from "../components/SchematicSkills.astro";
 import VernierGauges from "../components/VernierGauges.astro";
 import BrassPlates from "../components/BrassPlates.astro";
+import BlueprintProjects from "../components/BlueprintProjects.astro";
 import DispatchBlock from "../components/DispatchBlock.astro";
 
 const buildBase = normalizeBase(import.meta.env.PUBLIC_CHAMELEON_BASE || "/");
@@ -13,6 +14,7 @@ const buildBase = normalizeBase(import.meta.env.PUBLIC_CHAMELEON_BASE || "/");
 const showSkills = portfolioData.skillsSection.display;
 const showVernier = portfolioData.techStack.viewSkillBars;
 const showExperience = portfolioData.workExperiences.display;
+const showProjects = portfolioData.bigProjects.display && portfolioData.bigProjects.projects.length > 0;
 const showSocials = portfolioData.socialMediaLinks.display;
 ---
 
@@ -24,6 +26,7 @@ const showSocials = portfolioData.socialMediaLinks.display;
     showSkills={showSkills}
     showVernier={showVernier}
     showExperience={showExperience}
+    showProjects={showProjects}
   />
 
   <main id="main-content">
@@ -42,6 +45,15 @@ const showSocials = portfolioData.socialMediaLinks.display;
       showExperience && (
         <BrassPlates
           workExperiences={portfolioData.workExperiences}
+          buildBase={buildBase}
+        />
+      )
+    }
+
+    {
+      showProjects && (
+        <BlueprintProjects
+          bigProjects={portfolioData.bigProjects}
           buildBase={buildBase}
         />
       )

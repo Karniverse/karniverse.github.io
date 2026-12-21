@@ -31,7 +31,10 @@ interface MoodOption {
           <a href="#story" class="chap-link">I. Story</a>
           <a href="#craft" class="chap-link">II. Craft</a>
           <a href="#journey" class="chap-link">III. Journey</a>
-          <a href="#letters" class="chap-link">IV. Letters</a>
+          @if (data.bigProjects.display && data.bigProjects.projects.length > 0) {
+            <a href="#projects" class="chap-link">IV. Projects</a>
+          }
+          <a href="#letters" class="chap-link">{{ data.bigProjects.display && data.bigProjects.projects.length > 0 ? "V." : "IV." }} Letters</a>
         </nav>
 
         <div class="sky-controls" role="group" aria-label="Time of day sky selector">
@@ -300,11 +303,61 @@ interface MoodOption {
         </section>
       }
 
-      <!-- CHAPTER IV: POSTCARD & LANTERN LINKS -->
+      <!-- CHAPTER IV: FEATURED PROJECTS -->
+      @if (data.bigProjects.display && data.bigProjects.projects.length > 0) {
+        <section id="projects" class="chapter-block" aria-labelledby="projects-title">
+          <div class="chapter-header">
+            <div>
+              <span class="chapter-kicker">CHAPTER IV // CRAFTED ARTIFACTS &amp; REPOSITORIES</span>
+              <h2 id="projects-title" class="chapter-title">{{ data.bigProjects.title }}</h2>
+            </div>
+            <p class="chapter-sub">{{ data.bigProjects.subtitle }}</p>
+          </div>
+
+          <div class="projects-grid">
+            @for (proj of data.bigProjects.projects; track proj.projectName; let idx = $index) {
+              <article class="washi-card project-washi-card">
+                <div class="journal-top">
+                  <div class="crest-frame">
+                    <img
+                      [src]="asset(proj.image)"
+                      [alt]="proj.projectName + ' emblem'"
+                      width="48"
+                      height="48"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div>
+                    <span class="date-stamp">ARTIFACT • 0{{ idx + 1 }}</span>
+                    <h3 class="journal-role">{{ proj.projectName }}</h3>
+                  </div>
+                </div>
+                <p class="journal-desc" style="flex: 1 1 auto">{{ proj.projectDesc }}</p>
+                @if (proj.footerLink.length > 0) {
+                  <div class="project-washi-links">
+                    @for (link of proj.footerLink; track link.url) {
+                      <a
+                        [href]="link.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="washi-btn project-washi-btn"
+                      >
+                        {{ link.name }} ↗
+                      </a>
+                    }
+                  </div>
+                }
+              </article>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- CHAPTER V: POSTCARD & LANTERN LINKS -->
       <section id="letters" class="chapter-block" aria-labelledby="letters-title">
         <div class="chapter-header">
           <div>
-            <span class="chapter-kicker">CHAPTER IV // PAPER LANTERNS &amp; POST</span>
+            <span class="chapter-kicker">CHAPTER {{ data.bigProjects.display && data.bigProjects.projects.length > 0 ? "V" : "IV" }} // PAPER LANTERNS &amp; POST</span>
             <h2 id="letters-title" class="chapter-title">{{ data.contactInfo.title }}</h2>
           </div>
           <p class="chapter-sub">{{ data.contactInfo.subtitle }}</p>

@@ -15,6 +15,7 @@ export default function FrontPageBroadsheet() {
     techStack,
     workExperiences,
     educationInfo,
+    bigProjects,
     contactInfo,
     socialList,
     socialMediaLinks,
@@ -110,6 +111,15 @@ export default function FrontPageBroadsheet() {
                         ? String(educationInfo.schools.length).padStart(2, "0")
                         : "00"}{" "}
                       (B.E. MECH)
+                    </span>
+                  </div>
+                  <div className="index-row">
+                    <span className="index-row-label">Featured Projects</span>
+                    <span className="index-row-value">
+                      {bigProjects.display
+                        ? String(bigProjects.projects.length).padStart(2, "0")
+                        : "00"}{" "}
+                      BUILDS
                     </span>
                   </div>
                   <div className="index-row">
@@ -336,6 +346,76 @@ export default function FrontPageBroadsheet() {
             </div>
           </article>
         </section>
+
+        {/* FEATURED PROJECTS EDITION */}
+        {bigProjects.display && bigProjects.projects.length > 0 && (
+          <section
+            id="projects"
+            className="projects-editorial-band"
+            aria-labelledby="projects-editorial-heading"
+          >
+            <div className="projects-editorial-head">
+              <div>
+                <div className="section-kicker" style={{ borderTop: "none", paddingTop: 0 }}>
+                  <span>SECTION D // SHIPPED BUILDS</span>
+                  <span className="kicker-accent">
+                    {String(bigProjects.projects.length).padStart(2, "0")} FEATURED REPOS
+                  </span>
+                </div>
+                <h2
+                  id="projects-editorial-heading"
+                  className="editorial-h2"
+                  style={{ marginTop: "10px" }}
+                >
+                  {bigProjects.title}
+                </h2>
+              </div>
+              <p className="col-subtitle" style={{ margin: 0, maxWidth: "46ch" }}>
+                {bigProjects.subtitle}
+              </p>
+            </div>
+
+            <div className="projects-editorial-grid">
+              {bigProjects.projects.map((proj, idx) => (
+                <article key={proj.projectName} className="project-editorial-card">
+                  <div className="brief-card-top">
+                    <img
+                      src={getSharedAssetSrc(proj.image)}
+                      alt={`${proj.projectName} emblem`}
+                      className="brief-logo-mini"
+                      width={44}
+                      height={44}
+                    />
+                    <div>
+                      <div className="brief-date">
+                        PRJ-{String(idx + 1).padStart(2, "0")}
+                      </div>
+                      <h3 className="brief-role">{proj.projectName}</h3>
+                    </div>
+                  </div>
+                  <p className="brief-desc" style={{ flex: "1 1 auto" }}>
+                    {proj.projectDesc}
+                  </p>
+                  {proj.footerLink && proj.footerLink.length > 0 && (
+                    <div className="project-editorial-links">
+                      {proj.footerLink.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="swiss-btn project-editorial-btn"
+                        >
+                          {link.name} &#8599;
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* CLASSIFIEDS & SOCIAL WIRE STRIP */}
         <section className="wire-band" aria-label="Contact and Social Wires">

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Project Chameleon Emblem">
+  <rect x="4" y="4" width="120" height="120" rx="22" fill="#0b1320" stroke="#34d399" stroke-width="4" />
+  <polygon points="64,20 102,42 102,86 64,108 26,86 26,42" fill="none" stroke="#34d399" stroke-width="5" />
+  <polygon points="64,34 89,49 89,79 64,94 39,79 39,49" fill="none" stroke="#facc15" stroke-width="3.5" />
+  <circle cx="64" cy="64" r="10" fill="#22d3ee" />
+</svg>

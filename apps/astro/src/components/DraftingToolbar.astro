@@ -3,9 +3,10 @@ interface Props {
   showSkills: boolean;
   showVernier: boolean;
   showExperience: boolean;
+  showProjects: boolean;
 }
 
-const { showSkills, showVernier, showExperience } = Astro.props;
+const { showSkills, showVernier, showExperience, showProjects } = Astro.props;
 ---
 
 <header class="cad-toolbar">
@@ -31,7 +32,8 @@ const { showSkills, showVernier, showExperience } = Astro.props;
       {showSkills && <a href="#schematic-skills">02 SPECS</a>}
       {showVernier && <a href="#vernier-gauges">03 VERNIER</a>}
       {showExperience && <a href="#brass-plates">04 PLATES</a>}
-      <a href="#dispatch-block">05 DISPATCH</a>
+      {showProjects && <a href="#blueprint-projects">05 PROJECTS</a>}
+      <a href="#dispatch-block">{showProjects ? "06" : "05"} DISPATCH</a>
     </nav>
 
     <div class="layer-switcher" role="group" aria-label="Drafting surface layer switcher">
